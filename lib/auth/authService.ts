@@ -1,0 +1,141 @@
+import { 
+  createUserWithEmailAndPassword, 
+  signInWithEmailAndPassword, 
+  signInWithPopup, 
+  signOut,
+  User,
+  UserCredential
+} from "firebase/auth";
+import { doc, setDoc, getDoc, Timestamp } from "firebase/firestore";
+import { auth, db, googleProvider } from "@/firebase";
+
+// Types for user data
+export interface UserProfile {
+  uid: string;
+  email: string;
+  name: string;
+  farmLocation?: string;
+  farmSize?: string;
+  sowingDate?: Date;
+  irrigationType?: string;
+  createdAt: Timestamp;
+  updatedAt: Timestamp;
+}
+
+export interface SignupData {
+  name: string;
+  email: string;
+  password: string;
+  farmLocation?: string;
+  farmSize?: string;
+  sowingDate?: Date;
+  irrigationType?: string;
+}
+
+// Sign up with email and password
+export const signUpWithEmail = async (signupData: SignupData): Promise<UserCredential> => {
+  try {
+    const { email, password, ...profileData } = signupData;
+    
+    // Create user account
+    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+    const user = userCredential.user;
+
+    // Create user profile in Firestore
+    const userProfile: UserProfile = {
+      uid: user.uid,
+      email: user.email!,
+      name: profileData.name,
+      farmLocation: profileData.farmLocation,
+      farmSize: profileData.farmSize,
+      sowingDate: profileData.sowingDate,
+      irrigationType: profileData.irrigationType,
+      createdAt: Timestamp.now(),
+      updatedAt: Timestamp.now()
+    };
+
+    await setDoc(doc(db, "users", user.uid), userProfile);
+    
+    return userCredential;
+  } catch (error) {
+    console.error("Error signing up:", error);
+    throw error;
+  }
+};
+
+// Sign in with email and password
+export const signInWithEmail = async (email: string, password: string): Promise<UserCredential> => {
+  try {
+    return await signInWithEmailAndPassword(auth, email, password);
+  } catch (error) {
+    console.error("Error signing in:", error);
+    throw error;
+  }
+};
+
+// Sign in with Google
+export const signInWithGoogle = async (): Promise<UserCredential> => {
+  try {
+    const result = await signInWithPopup(auth, googleProvider);
+    const user = result.user;
+
+    // Check if user profile exists, if not create one
+    const userDoc = await getDoc(doc(db, "users", user.uid));
+    
+    if (!userDoc.exists()) {
+      const userProfile: UserProfile = {
+        uid: user.uid,
+        email: user.email!,
+        name: user.displayName || "Unknown User",
+        createdAt: Timestamp.now(),
+        updatedAt: Timestamp.now()
+      };
+
+      await setDoc(doc(db, "users", user.uid), userProfile);
+    }
+
+    return result;
+  } catch (error) {
+    console.error("Error signing in with Google:", error);
+    throw error;
+  }
+};
+
+// Sign out
+export const signOutUser = async (): Promise<void> => {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    console.error("Error signing out:", error);
+    throw error;
+  }
+};
+
+// Get user profile from Firestore
+export const getUserProfile = async (uid: string): Promise<UserProfile | null> => {
+  try {
+    const userDoc = await getDoc(doc(db, "users", uid));
+    if (userDoc.exists()) {
+      return userDoc.data() as UserProfile;
+    }
+    return null;
+  } catch (error) {
+    console.error("Error getting user profile:", error);
+    return null;
+  }
+};
+
+// Update user profile
+export const updateUserProfile = async (uid: string, profileData: Partial<UserProfile>): Promise<void> => {
+  try {
+    const updateData = {
+      ...profileData,
+      updatedAt: Timestamp.now()
+    };
+    
+    await setDoc(doc(db, "users", uid), updateData, { merge: true });
+  } catch (error) {
+    console.error("Error updating user profile:", error);
+    throw error;
+  }
+};

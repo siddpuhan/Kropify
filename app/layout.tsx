@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { Raleway } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
+import { AuthProvider } from "@/lib/auth/AuthContext"
 import "./globals.css"
 
 const raleway = Raleway({
@@ -12,8 +13,8 @@ const raleway = Raleway({
 })
 
 export const metadata: Metadata = {
-  title: "v0 App",
-  description: "Created with v0",
+  title: "Kropify - Smart Farming Platform",
+  description: "Modern farming solutions with AI-powered insights",
   generator: "v0.app",
 }
 
@@ -25,7 +26,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`font-sans ${raleway.variable} antialiased`}>
-        <Suspense fallback={null}>{children}</Suspense>
+        <AuthProvider>
+          <Suspense fallback={null}>{children}</Suspense>
+        </AuthProvider>
         <Analytics />
       </body>
     </html>
