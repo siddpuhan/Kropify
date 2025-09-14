@@ -152,14 +152,14 @@ export default function SignupPage() {
                     <div className="space-y-2">
                       <Label className="text-emerald-100 text-xs uppercase tracking-wider">Sowing Date</Label>
                       <Popover open={isSowingCalendarOpen} onOpenChange={setIsSowingCalendarOpen}>
-                        <PopoverTrigger asChild>
-                          <Button type="button" variant="outline" className="w-full h-10 justify-between" onClick={()=>setIsSowingCalendarOpen(o=>!o)}>
+                        <PopoverTrigger>
+                          <Button type="button" variant="outline" className="w-full h-10 justify-between">
                             {sowingDate ? format(sowingDate,'PPP') : 'Select date'}
                             <CalendarIcon className="w-4 h-4" />
                           </Button>
                         </PopoverTrigger>
                         <PopoverContent side="bottom" align="start" className="w-auto p-2 bg-white">
-                          <Calendar mode="single" selected={sowingDate} onSelect={(d)=>{setSowingDate(d); if(d) setIsSowingCalendarOpen(false)}} disabled={(d)=> d> new Date() || d < new Date('1900-01-01')} initialFocus />
+                          <Calendar mode="single" selected={sowingDate} onSelect={(d)=>{setSowingDate(d); setIsSowingCalendarOpen(false)}} disabled={(d)=> d> new Date() || d < new Date('1900-01-01')} initialFocus />
                         </PopoverContent>
                       </Popover>
                     </div>
