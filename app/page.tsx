@@ -99,7 +99,7 @@ export default function HomePage() {
         {/* Desktop Navigation */}
         <nav
           className="hidden lg:block rounded-full px-8 py-3 border-[0.5px] border-solid border-[rgba(0,0,0,1)] leading-5"
-          style={{ backgroundColor: "#0c5649" }}
+          style={{ backgroundColor: "#0c5649",borderRadius:"50px" }}
         >
           <ul className="flex items-center gap-8 text-white font-extralight">
             <li>
@@ -158,16 +158,20 @@ export default function HomePage() {
               <>
                 <Link href="/login">
                   <Button
-                    variant="outline"
-                    className="text-emerald-700 border-emerald-600 hover:bg-emerald-50"
+                    className="text-black font-semibold border-solid border border-[rgba(0,0,0,1)] transition-colors"
+                    style={{ backgroundColor: "#b5E769", borderRadius: "50px", width: "120px", height: "48px" }}
+                    onMouseEnter={e => e.currentTarget.style.backgroundColor = '#f5f5dc'}
+                    onMouseLeave={e => e.currentTarget.style.backgroundColor = '#b5E769'}
                   >
                     Login
                   </Button>
                 </Link>
                 <Link href="/signup">
                   <Button
-                    className="text-black font-semibold rounded-full hover:opacity-90 border-solid border border-[rgba(0,0,0,1)]"
-                    style={{ backgroundColor: "#b5E769" }}
+                    className="text-black font-semibold border-solid border border-[rgba(0,0,0,1)] transition-colors"
+                    style={{ backgroundColor: "#b5E769", borderRadius: "50px", width: "120px", height: "48px" }}
+                    onMouseEnter={e => e.currentTarget.style.backgroundColor = '#f5f5dc'}
+                    onMouseLeave={e => e.currentTarget.style.backgroundColor = '#b5E769'}
                   >
                     Sign Up
                   </Button>
@@ -336,21 +340,19 @@ export default function HomePage() {
                   </div>
 
                   {/* Image Counter */}
-                  <div className="text-center mt-2">
-                    <span className="text-xs text-gray-600">
-                      {currentImageIndex + 1} / {galleryImages.length}
-                    </span>
-                  </div>
+                  {/* Image Counter removed as requested */}
                 </div>
 
                 {/* Get Started Button - Below plant image */}
-                <Button
-                  className="text-black font-semibold rounded-full text-base lg:text-lg flex items-center gap-2 hover:opacity-90 border-solid border-2 border border-[rgba(0,0,0,1)] py-4 lg:py-6 px-6 lg:px-8 w-auto h-12 lg:h-16"
-                  style={{ backgroundColor: "#b5E769" }}
-                >
-                  Get Started
-                  <ArrowRight className="w-4 h-4 lg:w-5 lg:h-5" />
-                </Button>
+                <div className="relative w-full" style={{ height: '56px' }}>
+                  <Button
+                    className="absolute left-20 text-black font-semibold flex items-center gap-2 border-1 border-black px-8 py-3 w-[170px] h-[50px] bg-[#b5E769] shadow hover:bg-[#f5f5dc] transition-all duration-200"
+                    style={{ bottom: '-20px', borderRadius: '50px' }}
+                  >
+                    Get Started
+                    <ArrowRight className="w-5 h-5" />
+                  </Button>
+                </div>
               </div>
             </div>
 

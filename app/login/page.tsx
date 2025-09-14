@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label"
 import { Eye, EyeOff, Loader2 } from "lucide-react"
 import { signInWithEmail, signInWithGoogle } from "@/lib/auth/authService"
 import { useAuth } from "@/lib/auth/AuthContext"
+import { GoogleAuthButton } from "@/components/GoogleAuthButton"
 
 export default function LoginPage() {
   const [email, setEmail] = useState("")
@@ -56,7 +57,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-8 bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50">
+  <div className="min-h-screen flex items-center justify-center px-4 py-8 bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50">
       {/* Animated background elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute -top-40 -right-40 w-80 h-80 bg-green-200/30 rounded-full blur-3xl animate-pulse"></div>
@@ -69,7 +70,7 @@ export default function LoginPage() {
           <div className="relative hidden lg:block bg-gradient-to-br from-emerald-100 to-green-200 overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-t from-emerald-600/20 to-transparent"></div>
             <Image
-              src="/images/farmer-illustration.png"
+              src="/images/1.png"
               alt="Farmer illustration"
               fill
               className="object-cover transform hover:scale-105 transition-transform duration-700"
@@ -183,50 +184,26 @@ export default function LoginPage() {
                 </div>
 
                 {/* Login Button */}
-                <Button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full h-14 font-bold text-lg rounded-xl bg-gradient-to-r from-green-400 to-emerald-500 hover:from-green-500 hover:to-emerald-600 text-white border-0 shadow-xl hover:shadow-2xl transform hover:scale-[1.02] transition-all duration-300 relative overflow-hidden group disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {loading ? (
-                    <>
-                      <Loader2 className="w-5 h-5 animate-spin mr-2" />
-                      Signing In...
-                    </>
-                  ) : (
-                    <>
-                      <span className="relative z-10">Sign In</span>
-                      <div className="absolute inset-0 bg-gradient-to-r from-green-600 to-emerald-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                    </>
-                  )}
-                </Button>
-
-                {/* Divider */}
-                <div className="flex items-center justify-center py-6">
-                  <div className="flex-1 h-px bg-gradient-to-r from-transparent via-emerald-600/50 to-transparent"></div>
-                  <span className="px-6 text-emerald-200 text-sm font-medium">or continue with</span>
-                  <div className="flex-1 h-px bg-gradient-to-r from-transparent via-emerald-600/50 to-transparent"></div>
+                <div className="flex justify-center mt-6">
+                  <Button
+                    type="submit"
+                    disabled={loading}
+                    className="w-full max-w-[340px] h-12 flex items-center justify-center font-bold text-emerald-900 text-lg border-2 border-emerald-600/50 rounded-xl shadow-lg bg-white hover:bg-[#f5f5dc] transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-green-400/30"
+                    style={{ boxShadow: '0 2px 8px 0 rgba(12,86,73,0.10)' }}
+                  >
+                    {loading ? (
+                      <>
+                        <Loader2 className="w-5 h-5 animate-spin mr-2" />
+                        Signing In...
+                      </>
+                    ) : (
+                      <span className="relative z-10">Login</span>
+                    )}
+                  </Button>
                 </div>
 
                 {/* Google Login */}
-                <Button 
-                  type="button" 
-                  onClick={handleGoogleSignIn}
-                  disabled={loading}
-                  variant="outline" 
-                  className="w-full h-14 bg-white hover:bg-gray-50 border-2 border-gray-200 hover:border-gray-300 rounded-xl transition-all duration-300 hover:shadow-lg transform hover:scale-[1.02] group disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {loading ? (
-                    <Loader2 className="w-5 h-5 animate-spin" />
-                  ) : (
-                    <div className="flex items-center justify-center space-x-3">
-                      <div className="w-6 h-6 bg-gradient-to-r from-red-500 via-yellow-500 to-blue-500 rounded-sm flex items-center justify-center text-white font-bold text-xs">
-                        G
-                      </div>
-                      <span className="font-semibold text-gray-700 group-hover:text-gray-900">Continue with Google</span>
-                    </div>
-                  )}
-                </Button>
+                {/* GoogleAuthButton removed as requested */}
               </form>
             </div>
           </div>
