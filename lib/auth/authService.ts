@@ -7,7 +7,21 @@ import {
   UserCredential
 } from "firebase/auth";
 import { doc, setDoc, getDoc, Timestamp } from "firebase/firestore";
-import { auth, db, googleProvider } from "@/firebase";
+import { auth as authInst, db as dbInst, googleProvider as googleProviderInst, isFirebaseConfigured } from "@/firebase";
+
+const getAuthOrThrow = () => {
+  if (!isFirebaseConfigured || !authInst) {
+    throw new Error("Firebase Auth not configured. Set NEXT_PUBLIC_FIREBASE_* in .env.local");
+  }
+  return authInst;
+};
+
+const getDbOrThrow = () => {
+  if (!isFirebaseConfigured || !dbInst) {
+    throw new Error("Firestore not configured. Set NEXT_PUBLIC_FIREBASE_* in .env.local");
+  }
+  return dbInst;
+};
 
 // Types for user data
 export interface UserProfile {
@@ -35,6 +49,8 @@ export interface SignupData {
 // Sign up with email and password
 export const signUpWithEmail = async (signupData: SignupData): Promise<UserCredential> => {
   try {
+    const auth = getAuthOrThrow();
+    const db = getDbOrThrow();
     const { email, password, ...profileData } = signupData;
     
     // Create user account
@@ -54,7 +70,7 @@ export const signUpWithEmail = async (signupData: SignupData): Promise<UserCrede
       updatedAt: Timestamp.now()
     };
 
-    await setDoc(doc(db, "users", user.uid), userProfile);
+  await setDoc(doc(db, "users", user.uid), userProfile);
     
     return userCredential;
   } catch (error) {
@@ -66,6 +82,7 @@ export const signUpWithEmail = async (signupData: SignupData): Promise<UserCrede
 // Sign in with email and password
 export const signInWithEmail = async (email: string, password: string): Promise<UserCredential> => {
   try {
+    const auth = getAuthOrThrow();
     return await signInWithEmailAndPassword(auth, email, password);
   } catch (error) {
     console.error("Error signing in:", error);
@@ -76,6 +93,10 @@ export const signInWithEmail = async (email: string, password: string): Promise<
 // Sign in with Google
 export const signInWithGoogle = async (): Promise<UserCredential> => {
   try {
+    const auth = getAuthOrThrow();
+    const db = getDbOrThrow();
+    const googleProvider = googleProviderInst;
+    if (!googleProvider) throw new Error("Google provider unavailable");
     const result = await signInWithPopup(auth, googleProvider);
     const user = result.user;
 
@@ -104,6 +125,7 @@ export const signInWithGoogle = async (): Promise<UserCredential> => {
 // Sign out
 export const signOutUser = async (): Promise<void> => {
   try {
+    const auth = getAuthOrThrow();
     await signOut(auth);
   } catch (error) {
     console.error("Error signing out:", error);
@@ -114,6 +136,7 @@ export const signOutUser = async (): Promise<void> => {
 // Get user profile from Firestore
 export const getUserProfile = async (uid: string): Promise<UserProfile | null> => {
   try {
+    const db = getDbOrThrow();
     const userDoc = await getDoc(doc(db, "users", uid));
     if (userDoc.exists()) {
       return userDoc.data() as UserProfile;
@@ -128,6 +151,7 @@ export const getUserProfile = async (uid: string): Promise<UserProfile | null> =
 // Update user profile
 export const updateUserProfile = async (uid: string, profileData: Partial<UserProfile>): Promise<void> => {
   try {
+    const db = getDbOrThrow();
     const updateData = {
       ...profileData,
       updatedAt: Timestamp.now()

@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { User, onAuthStateChanged } from 'firebase/auth';
-import { auth } from '@/firebase';
+import { auth, isFirebaseConfigured } from '@/firebase';
 import { getUserProfile, UserProfile } from './authService';
 
 interface AuthContextType {
@@ -44,17 +44,19 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   };
 
   useEffect(() => {
+    if (!isFirebaseConfigured || !auth) {
+      setLoading(false);
+      return;
+    }
+
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       setUser(user);
-      
       if (user) {
-        // Fetch user profile from Firestore
         const profile = await getUserProfile(user.uid);
         setUserProfile(profile);
       } else {
         setUserProfile(null);
       }
-      
       setLoading(false);
     });
 
