@@ -118,9 +118,9 @@ export default function HomePage() {
               </a>
             </li>
             <li>
-              <a href="#" className="hover:text-emerald-200 transition-colors">
+              <Link href="/dashboard" className="hover:text-emerald-200 transition-colors">
                 Dashboard
-              </a>
+              </Link>
             </li>
           </ul>
         </nav>
@@ -231,13 +231,13 @@ export default function HomePage() {
                   </a>
                 </li>
                 <li>
-                  <a 
-                    href="#" 
+                  <Link 
+                    href="/dashboard" 
                     className="block py-2 hover:text-emerald-200 transition-colors"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     Dashboard
-                  </a>
+                  </Link>
                 </li>
                 {/* Login button removed from mobile menu */}
               </ul>
@@ -345,13 +345,15 @@ export default function HomePage() {
 
                 {/* Get Started Button - Below plant image */}
                 <div className="relative w-full" style={{ height: '56px' }}>
-                  <Button
-                    className="absolute left-20 text-black font-semibold flex items-center gap-2 border-1 border-black px-8 py-3 w-[170px] h-[50px] bg-[#b5E769] shadow hover:bg-[#f5f5dc] transition-all duration-200"
-                    style={{ bottom: '-20px', borderRadius: '50px' }}
-                  >
-                    Get Started
-                    <ArrowRight className="w-5 h-5" />
-                  </Button>
+                  <Link href="/dashboard">
+                    <Button
+                      className="absolute left-20 text-black font-semibold flex items-center gap-2 border-1 border-black px-8 py-3 w-[170px] h-[50px] bg-[#b5E769] shadow hover:bg-[#f5f5dc] transition-all duration-200"
+                      style={{ bottom: '-20px', borderRadius: '50px' }}
+                    >
+                      Get Started
+                      <ArrowRight className="w-5 h-5" />
+                    </Button>
+                  </Link>
                 </div>
               </div>
             </div>
