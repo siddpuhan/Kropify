@@ -126,9 +126,9 @@ export default function HomePage() {
               </a>
             </li>
             <li>
-              <a href="#" className="hover:text-emerald-200 transition-colors">
+              <Link href="/about" className="hover:text-emerald-200 transition-colors">
                 About
-              </a>
+              </Link>
             </li>
             <li>
               <Link href="/contact" className="hover:text-emerald-200 transition-colors">
@@ -207,13 +207,13 @@ export default function HomePage() {
                   </a>
                 </li>
                 <li>
-                  <a 
-                    href="#" 
+                  <Link 
+                    href="/about" 
                     className="block py-2 hover:text-emerald-200 transition-colors"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     About
-                  </a>
+                  </Link>
                 </li>
                 <li>
                   <Link 
