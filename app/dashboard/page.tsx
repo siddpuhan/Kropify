@@ -15,7 +15,10 @@ import {
   Bar,
   Legend,
 } from "recharts"
-import { CloudRain, Droplets, Leaf, ThermometerSun, AlertTriangle, Sprout } from "lucide-react"
+import { CloudRain, Droplets, Leaf, ThermometerSun, AlertTriangle, Sprout, User, LogOut } from "lucide-react"
+import { useAuth } from "@/lib/auth/AuthContext"
+import { signOutUser } from "@/lib/auth/authService"
+import Head from 'next/head'
 
 type Unit = "tons/ha" | "kg/acre"
 
@@ -37,6 +40,15 @@ const convertYield = (value: number, to: Unit) => {
 
 export default function DashboardPage() {
   const [unit, setUnit] = useState<Unit>("tons/ha")
+  const { user, userProfile, loading } = useAuth()
+
+  const handleSignOut = async () => {
+    try {
+      await signOutUser()
+    } catch (e) {
+      console.error("Error signing out", e)
+    }
+  }
 
   const predictedYield = 3.2 // baseline in tons/ha
 
@@ -59,12 +71,40 @@ export default function DashboardPage() {
   )
 
   return (
-    <main className="min-h-screen w-full" style={{ background: "linear-gradient(180deg,#d2ddc7 0%, #f5f5dc 100%)" }}>
+    <>
+      <Head>
+        <link href="https://fonts.cdnfonts.com/css/sansation" rel="stylesheet" />
+      </Head>
+      <main className="min-h-screen w-full" style={{ background: "linear-gradient(180deg,#d2ddc7 0%, #f5f5dc 100%)", fontFamily: '"Sansation Light", "Sansation", Arial, sans-serif' }}>
       <div className="mx-auto max-w-7xl px-4 py-8 lg:px-6 lg:py-10">
         {/* Page title */}
-        <div className="mb-6 flex items-center justify-between">
-          <h1 className="text-2xl font-bold tracking-tight text-emerald-900">Dashboard</h1>
-          <div className="inline-flex rounded-full bg-white/70 p-1 shadow-sm">
+        <div className="mb-6">
+          {/* Heading row with optional profile pill */}
+          <div className="flex items-center justify-between gap-4 flex-wrap">
+            <h1 className="text-5xl font-bold tracking-tight text-emerald-5000">Dashboard</h1>
+            {!loading && user && (
+              <div className="hidden md:flex items-center gap-3 px-5 py-3 rounded-full bg-emerald-50/80 backdrop-blur-sm border border-emerald-900/5 shadow-sm">
+                <div className="w-11 h-11 rounded-full bg-[#0c5649] flex items-center justify-center text-white">
+                  <User className="w-5 h-5" />
+                </div>
+                <div className="leading-tight pr-2">
+                  <p className="font-semibold text-emerald-900 text-sm">{userProfile?.name || user.displayName || "User"}</p>
+                  <p className="text-emerald-700 text-xs truncate max-w-[180px]">{user.email}</p>
+                </div>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={handleSignOut}
+                  className="text-[#0c5649] hover:bg-emerald-100 rounded-full"
+                  aria-label="Sign out"
+                >
+                  <LogOut className="w-4 h-4" />
+                </Button>
+              </div>
+            )}
+          </div>
+          {/* Unit toggle now placed below heading */}
+          <div className="mt-4 inline-flex rounded-full bg-white/70 p-1 shadow-sm">
             <Button
               variant={unit === "tons/ha" ? "default" : "ghost"}
               className={`rounded-full px-4 py-1 text-sm ${unit === "tons/ha" ? "bg-[#0c5649] text-white" : "text-emerald-900"}`}
@@ -232,6 +272,7 @@ export default function DashboardPage() {
           </Card>
         </div>
       </div>
-    </main>
+      </main>
+    </>
   )
 }

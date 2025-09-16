@@ -5,6 +5,7 @@ import Link from "next/link"
 import { ArrowRight, Menu, X, ChevronLeft, ChevronRight, Play, Pause, LogOut, User } from "lucide-react"
 import Image from "next/image"
 import { useState, useEffect } from "react"
+import { useRouter } from "next/navigation"
 import { useAuth } from "@/lib/auth/AuthContext"
 import { signOutUser } from "@/lib/auth/authService"
 
@@ -13,6 +14,7 @@ export default function HomePage() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isAutoPlaying, setIsAutoPlaying] = useState(true)
   const { user, userProfile, loading } = useAuth()
+  const router = useRouter()
 
   const handleSignOut = async () => {
     try {
@@ -37,15 +39,21 @@ export default function HomePage() {
     },
   ]
 
+  // Auto-play image gallery
   useEffect(() => {
     if (!isAutoPlaying) return
-
     const interval = setInterval(() => {
       setCurrentImageIndex((prevIndex) => (prevIndex + 1) % galleryImages.length)
-    }, 3000) // Increased to 3 seconds for better viewing
-
+    }, 3000)
     return () => clearInterval(interval)
   }, [galleryImages.length, isAutoPlaying])
+
+  // Redirect authenticated users straight to dashboard
+  useEffect(() => {
+    if (!loading && user) {
+      router.replace('/dashboard')
+    }
+  }, [loading, user, router])
 
   const nextImage = () => {
     setCurrentImageIndex((prevIndex) => (prevIndex + 1) % galleryImages.length)
@@ -66,6 +74,16 @@ export default function HomePage() {
   }
 
   // Removed body scroll lock effect since login modal is removed
+
+  // While deciding redirect (loading auth) show nothing to avoid flicker.
+  if (loading) {
+    return null
+  }
+
+  // If user exists we already triggered replace; render nothing to prevent profile bar flash
+  if (user) {
+    return null
+  }
 
   return (
     <>
@@ -129,32 +147,8 @@ export default function HomePage() {
   <div className="flex items-center gap-4 ml-auto">
           {/* Desktop Auth Section */}
           <div className="hidden lg:flex items-center gap-4">
-            {loading ? (
-              <div className="w-8 h-8 rounded-full bg-emerald-200 animate-pulse"></div>
-            ) : user ? (
-              <>
-                {/* User Profile Section */}
-                <div className="flex items-center gap-3 px-4 py-2 bg-emerald-100 rounded-full">
-                  <div className="w-8 h-8 rounded-full bg-emerald-600 flex items-center justify-center">
-                    <User className="w-4 h-4 text-white" />
-                  </div>
-                  <div className="text-sm">
-                    <p className="font-semibold text-emerald-800">
-                      {userProfile?.name || user.displayName || "User"}
-                    </p>
-                    <p className="text-emerald-600 text-xs">{user.email}</p>
-                  </div>
-                  <Button
-                    onClick={handleSignOut}
-                    variant="ghost"
-                    size="sm"
-                    className="text-emerald-700 hover:text-emerald-900 hover:bg-emerald-200"
-                  >
-                    <LogOut className="w-4 h-4" />
-                  </Button>
-                </div>
-              </>
-            ) : (
+            {/* Auth buttons only show when not logged in (logged-in users redirected before render) */}
+            {!loading && !user && (
               <>
                 <Link href="/login">
                   <Button
