@@ -6,6 +6,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Button } from "@/components/ui/button"
 import { useToast } from "@/hooks/use-toast"
 import { Mail, Headphones, Megaphone, Newspaper, ShieldCheck, Phone, MessageSquare } from "lucide-react"
+import { SiteHeader } from "@/components/site-header"
 
 type FieldProps = {
   label: string
@@ -97,6 +98,7 @@ export default function ContactPage() {
 
   return (
     <div className="relative min-h-screen overflow-hidden">
+      <SiteHeader />
       <div className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[linear-gradient(140deg,#eef3f0_0%,#f5f5dc_60%,#e4efe7_100%)]" />
         <div className="absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full bg-emerald-600/10 blur-3xl" />

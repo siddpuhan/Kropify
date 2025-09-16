@@ -3,10 +3,12 @@
 import Image from "next/image"
 import Link from "next/link"
 import { CheckCircle2, Sprout, Brain, CloudSun, Smartphone, Languages, Droplets, Bug, LineChart, ArrowRight, Target, Users, Lightbulb } from "lucide-react"
+import { SiteHeader } from "@/components/site-header"
 
 export default function AboutPage() {
   return (
     <div className="min-h-screen" style={{ backgroundColor: "#f5f5dc" }}>
+      <SiteHeader />
       {/* Enhanced Header with gradient and animation */}
       <section className="relative overflow-hidden">
         {/* Gradient background */}
