@@ -249,7 +249,7 @@ export default function HomePage() {
       {/* Main Content */}
       <main className="px-4 lg:px-6 py-8 lg:py-12">
         <div className="container-site">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-end">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center lg:items-end min-h-[500px] lg:min-h-[600px]">
             {/* Left Content */}
             <div className="space-y-6 lg:space-y-8 order-2 lg:order-1">
               <div className="space-y-4">
@@ -257,7 +257,7 @@ export default function HomePage() {
                   A better <span style={{ color: "#0c5649" }}>harvest</span>
                   <br />
                   begins with better
-                  <br />
+                 
                   choices.
                 </h1>
                 <p className="text-lg sm:text-xl text-gray-700 italic font-light">
@@ -347,7 +347,7 @@ export default function HomePage() {
                 <div className="relative w-full" style={{ height: '56px' }}>
                   <Link href="/dashboard">
                     <Button
-                      className="absolute left-20 text-black font-semibold flex items-center gap-2 border-1 border-black px-8 py-3 w-[170px] h-[50px] bg-[#b5E769] shadow hover:bg-[#f5f5dc] transition-all duration-200"
+                      className="absolute left-0 sm:left-20 text-black font-semibold flex items-center gap-2 border-1 border-black px-8 py-3 w-[170px] h-[50px] bg-[#b5E769] shadow hover:bg-[#f5f5dc] transition-all duration-200"
                       style={{ bottom: '-20px', borderRadius: '50px' }}
                     >
                       Get Started
@@ -361,11 +361,9 @@ export default function HomePage() {
             {/* Right Content - Large Farmer Image */}
             <div className="flex justify-center lg:justify-end order-1 lg:order-2 items-end">
               <div 
-                className="relative flex-shrink-0"
+                className="relative w-full max-w-[809px] h-auto"
                 style={{
-                  width: "809px",
-                  height: "540px",
-                  aspectRatio: "403/269"
+                  aspectRatio: "809/540"
                 }}
               >
                 <div className="w-full h-full overflow-hidden relative rounded-3xl">
@@ -378,14 +376,11 @@ export default function HomePage() {
                   />
                   {/* Dark green box at the bottom */}
                   <div
-                    className="absolute bottom-0 left-0 right-0"
+                    className="absolute bottom-0 left-0 right-0 h-[15.7%]"
                     style={{
                       backgroundColor: "#0c5649",
                       borderBottomLeftRadius: "24px",
-                      borderBottomRightRadius: "24px",
-                      width: "809px",
-                      height: "85px",
-                      flexShrink: 0
+                      borderBottomRightRadius: "24px"
                     }}
                   />
                 </div>
