@@ -20,12 +20,12 @@ export default function BackArrow({ to = "/", className = "", title = "Back to H
       aria-label={title}
       title={title}
       className={
-        `fixed top-4 left-4 z-50 inline-flex items-center justify-center rounded-full ` +
-        `p-2 bg-white/90 backdrop-blur border border-black/10 shadow hover:bg-gray-100 transition-colors ` +
-        `text-gray-800 ${className}`
+        `fixed top-6 left-6 z-50 inline-flex items-center justify-center rounded-full ` +
+        `p-3 bg-white border border-gray-300 shadow-lg hover:bg-gray-100 transition-all duration-300 ` +
+        `text-gray-800 hover:shadow-xl transform hover:scale-105 ${className}`
       }
     >
-      <ArrowLeft className="h-5 w-5" />
+      <ArrowLeft className="h-6 w-6" />
     </button>
   )
 }
