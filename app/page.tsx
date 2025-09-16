@@ -72,9 +72,9 @@ export default function HomePage() {
     {/* Main Content */}
   <div className={`min-h-screen transition-all duration-300`} style={{ backgroundColor: "#d2ddc7" }}>
         {/* Header */}
-        <header className="flex items-center justify-between px-4 lg:px-6 py-4 relative">
-        {/* Logo */}
-        <div className="flex items-center gap-2">
+  <header className="relative px-4 lg:px-6 py-4 flex items-center">
+  {/* Logo */}
+  <div className="flex items-center gap-2 shrink-0">
           <div
             className="w-12 h-12 rounded-full flex items-center justify-center"
             style={{ backgroundColor: "#0c5649" }}
@@ -96,12 +96,12 @@ export default function HomePage() {
           </span>
         </div>
 
-        {/* Desktop Navigation */}
+        {/* Desktop Navigation (centered) */}
         <nav
-          className="hidden lg:block rounded-full px-8 py-3 border-[0.5px] border-solid border-[rgba(0,0,0,1)] leading-5"
-          style={{ backgroundColor: "#0c5649",borderRadius:"50px" }}
+          className="hidden lg:block absolute left-1/2 -translate-x-1/2 rounded-full px-10 py-3 border border-[rgba(0,0,0,1)] leading-5 shadow-sm"
+          style={{ backgroundColor: "#0c5649", borderRadius:"50px" }}
         >
-          <ul className="flex items-center gap-8 text-white font-extralight">
+          <ul className="flex items-center gap-10 text-white font-extralight">
             <li>
               <a href="#" className="hover:text-emerald-200 transition-colors text-[rgba(255,255,255,1)] leading-3">
                 Home
@@ -125,8 +125,8 @@ export default function HomePage() {
           </ul>
         </nav>
 
-        {/* Desktop Auth Section & Mobile Menu Button */}
-        <div className="flex items-center gap-4">
+  {/* Desktop Auth Section & Mobile Menu Button */}
+  <div className="flex items-center gap-4 ml-auto">
           {/* Desktop Auth Section */}
           <div className="hidden lg:flex items-center gap-4">
             {loading ? (
