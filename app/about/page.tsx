@@ -3,10 +3,12 @@
 import Image from "next/image"
 import Link from "next/link"
 import { CheckCircle2, Sprout, Brain, CloudSun, Smartphone, Languages, Droplets, Bug, LineChart, ArrowRight, Target, Users, Lightbulb } from "lucide-react"
+import BackArrow from "@/components/BackArrow"
 
 export default function AboutPage() {
   return (
     <div className="min-h-screen" style={{ backgroundColor: "#f5f5dc" }}>
+      <BackArrow />
       {/* Enhanced Header with gradient and animation */}
       <section className="relative overflow-hidden">
         {/* Gradient background */}
@@ -52,8 +54,8 @@ export default function AboutPage() {
                 <div className="relative overflow-hidden rounded-3xl shadow-2xl bg-white/90 backdrop-blur-sm">
                   <div className="relative w-full h-80 md:h-96">
                     <Image
-                      src="/images/farmer-illustration.png"
-                      alt="Farmers discussing plans"
+                      src="/images/1.png"
+                      alt="Illustration of farmer operating an agriculture drone"
                       fill
                       className="object-cover"
                       sizes="(max-width: 768px) 100vw, 50vw"
@@ -157,7 +159,7 @@ export default function AboutPage() {
               { icon: Sprout, title: "Farmer inputs", desc: "Enter crop, sowing date, and basic soil info.", step: "01", color: "#22c55e" },
               { icon: Brain, title: "Data layer", desc: "Combine historical yield, soil, and weather datasets.", step: "02", color: "#3b82f6" },
               { icon: LineChart, title: "ML predictions", desc: "Models forecast yield and highlight risks.", step: "03", color: "#8b5cf6" },
-              { icon: CloudSun, title: "Actionable advice", desc: "Dashboard shows irrigation, fertilizer, and pest alerts in simple language.", step: "04", color: "#f59e0b" },
+              { icon: CloudSun, title: "Advices", desc: "Give recommendations based on data.", step: "04", color: "#f59e0b" },
             ].map((item, i) => (
               <div key={i} className="group relative">
                 {/* Connection line for desktop */}
@@ -242,10 +244,10 @@ export default function AboutPage() {
               <div className="relative rounded-3xl overflow-hidden shadow-2xl bg-white/95 backdrop-blur-sm p-4">
                 <div className="relative min-h-[400px] rounded-2xl overflow-hidden">
                   <Image
-                    src="/images/farmer-with-fields.png"
-                    alt="Farmer using KROPIFY advice in the field"
+                    src="/images/1.png"
+                    alt="Illustration of farmer operating an agriculture drone"
                     fill
-                    className="object-contain object-center"
+                    className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent"></div>
