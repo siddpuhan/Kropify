@@ -113,9 +113,9 @@ export default function HomePage() {
               </a>
             </li>
             <li>
-              <a href="#" className="hover:text-emerald-200 transition-colors">
+              <Link href="/contact" className="hover:text-emerald-200 transition-colors">
                 Contact Us
-              </a>
+              </Link>
             </li>
             <li>
               <Link href="/dashboard" className="hover:text-emerald-200 transition-colors">
@@ -222,13 +222,13 @@ export default function HomePage() {
                   </a>
                 </li>
                 <li>
-                  <a 
-                    href="#" 
+                  <Link 
+                    href="/contact" 
                     className="block py-2 hover:text-emerald-200 transition-colors"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     Contact Us
-                  </a>
+                  </Link>
                 </li>
                 <li>
                   <Link 
@@ -248,7 +248,7 @@ export default function HomePage() {
 
       {/* Main Content */}
       <main className="px-4 lg:px-6 py-8 lg:py-12">
-        <div className="max-w-7xl mx-auto">
+        <div className="container-site">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-end">
             {/* Left Content */}
             <div className="space-y-6 lg:space-y-8 order-2 lg:order-1">
@@ -402,7 +402,7 @@ export default function HomePage() {
           <div className="h-1/2" style={{ backgroundColor: "#f5f5dc" }} />
         </div>
 
-        <div className="max-w-7xl mx-auto relative z-10">
+        <div className="container-site relative z-10">
           <div className="rounded-3xl p-6 lg:p-12" style={{ backgroundColor: "#0c5649" }}>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl mb-8 lg:mb-16 text-left text-[rgba(245,245,220,1)] font-normal">
               Empowering Growth
@@ -471,7 +471,7 @@ export default function HomePage() {
 
       {/* Insights Section */}
       <section className="px-4 lg:px-6 py-12 lg:py-16" style={{ backgroundColor: "#f5f5dc" }}>
-        <div className="max-w-7xl mx-auto">
+        <div className="container-site">
           <div className="text-center space-y-4 lg:space-y-6 mb-8 lg:mb-12">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl text-black font-normal">Insights at Your Fingertips</h2>
             <p className="text-lg sm:text-xl max-w-3xl mx-auto text-[rgba(12,86,73,1)] px-4">
@@ -493,7 +493,7 @@ export default function HomePage() {
 
       {/* FAQ Section */}
       <section className="px-4 lg:px-6 py-12 lg:py-16" style={{ backgroundColor: "#d2ddc7" }}>
-        <div className="max-w-7xl mx-auto">
+        <div className="container-site">
           <div className="space-y-6 lg:space-y-8">
             <div className="space-y-4 max-w-4xl">
               <h2 className="font-bold text-left text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-tight" style={{ color: "#0c5649" }}>
@@ -536,7 +536,7 @@ export default function HomePage() {
 
       {/* Footer Section */}
       <footer className="bg-black text-white px-4 lg:px-6 py-12 lg:py-16">
-        <div className="max-w-7xl mx-auto">
+        <div className="container-site">
           {/* Top Section - Logo and Social Icons */}
           <div className="flex flex-col sm:flex-row justify-between items-center gap-6 mb-8 lg:mb-12">
             <div className="flex items-center gap-2">
