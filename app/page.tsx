@@ -88,7 +88,7 @@ export default function HomePage() {
   return (
     <>
     {/* Main Content */}
-  <div className={`min-h-screen transition-all duration-300`} style={{ backgroundColor: "#d2ddc7" }}>
+  <div className={`min-h-screen transition-all duration-300 tight-xs`} style={{ backgroundColor: "#d2ddc7" }}>
         {/* Header */}
   <header className="relative px-4 lg:px-6 py-4 flex items-center">
   {/* Logo */}
@@ -241,18 +241,14 @@ export default function HomePage() {
       </header>
 
       {/* Main Content */}
-      <main className="px-4 lg:px-6 py-8 lg:py-12">
+  <main className="px-4 lg:px-6 py-8 lg:py-12 tight-xs">
         <div className="container-site">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center lg:items-end min-h-[500px] lg:min-h-[600px]">
             {/* Left Content */}
             <div className="space-y-6 lg:space-y-8 order-2 lg:order-1">
               <div className="space-y-4">
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-black">
-                  A better <span style={{ color: "#0c5649" }}>harvest</span>
-                  <br />
-                  begins with better
-                 
-                  choices.
+                <h1 className="h1-fluid text-black">
+                  A better <span style={{ color: "#0c5649" }}>harvest</span><br /> begins with better choices.
                 </h1>
                 <p className="text-lg sm:text-xl text-gray-700 italic font-light">
                   Turning field insights into stronger yields.
@@ -339,7 +335,7 @@ export default function HomePage() {
 
                 {/* Get Started Button - Below plant image */}
                 <div className="relative w-full" style={{ height: '56px' }}>
-                  <Link href="/dashboard">
+                  <Link href="/login">
                     <Button
                       className="absolute left-0 sm:left-20 text-black font-semibold flex items-center gap-2 border-1 border-black px-8 py-3 w-[170px] h-[50px] bg-[#b5E769] shadow hover:bg-[#f5f5dc] transition-all duration-200"
                       style={{ bottom: '-20px', borderRadius: '50px' }}
@@ -393,7 +389,7 @@ export default function HomePage() {
 
         <div className="container-site relative z-10">
           <div className="rounded-3xl p-6 lg:p-12" style={{ backgroundColor: "#0c5649" }}>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl mb-8 lg:mb-16 text-left text-[rgba(245,245,220,1)] font-normal">
+            <h2 className="h2-fluid mb-8 lg:mb-16 text-left text-[rgba(245,245,220,1)] font-normal">
               Empowering Growth
               <br />
               Through Vision & Values
@@ -462,7 +458,7 @@ export default function HomePage() {
       <section className="px-4 lg:px-6 py-12 lg:py-16" style={{ backgroundColor: "#f5f5dc" }}>
         <div className="container-site">
           <div className="text-center space-y-4 lg:space-y-6 mb-8 lg:mb-12">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl text-black font-normal">Insights at Your Fingertips</h2>
+            <h2 className="h2-fluid text-black font-normal">Insights at Your Fingertips</h2>
             <p className="text-lg sm:text-xl max-w-3xl mx-auto text-[rgba(12,86,73,1)] px-4">
               Track soil nutrients, monitor weather, and predict yields with AI-powered insights. Our dashboard turns
               complex data into simple, actionable guidance.
@@ -485,12 +481,8 @@ export default function HomePage() {
         <div className="container-site">
           <div className="space-y-6 lg:space-y-8">
             <div className="space-y-4 max-w-4xl">
-              <h2 className="font-bold text-left text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-tight" style={{ color: "#0c5649" }}>
-                Got Questions?
-                <br />
-                We've got you
-                <br />
-                covered!
+              <h2 className="h1-fluid font-bold text-left leading-tight" style={{ color: "#0c5649" }}>
+                Got Questions?<br />We&apos;ve got you<br />covered!
               </h2>
               <p className="text-base lg:text-lg text-black">
                 If your question isn't answered here, shoot us an email at{" "}

@@ -18,7 +18,7 @@ export default function AboutPage() {
         <div className="absolute top-10 left-10 w-20 h-20 rounded-full bg-[#0c5649]/10 animate-pulse"></div>
         <div className="absolute bottom-10 right-10 w-32 h-32 rounded-full bg-[#b5E769]/20 animate-pulse delay-1000"></div>
         
-        <div className="relative z-10 px-4 lg:px-6 pt-16 pb-12">
+  <div className="relative z-10 px-4 lg:px-6 pt-16 pb-12 tight-xs">
           <div className="container-site">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div className="space-y-6 animate-fade-in">
@@ -26,8 +26,8 @@ export default function AboutPage() {
                   <Target className="w-4 h-4 mr-2" style={{ color: "#0c5649" }} />
                   <span className="text-sm font-medium" style={{ color: "#0c5649" }}>Empowering Farmers with AI</span>
                 </div>
-                <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight">
-                  <span className="text-black">About</span>{" "}
+                <h1 className="h1-fluid font-bold leading-tight">
+                  <span className="text-black">About </span>
                   <span className="bg-gradient-to-r from-[#0c5649] to-[#0c5649]/80 bg-clip-text text-transparent">KROPIFY</span>
                 </h1>
                 <p className="text-xl md:text-2xl text-gray-700 leading-relaxed">
@@ -73,7 +73,7 @@ export default function AboutPage() {
       <section className="px-4 lg:px-6 py-16">
         <div className="container-site">
           <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4" style={{ color: "#0c5649" }}>Our Foundation</h2>
+            <h2 className="h2-fluid font-bold mb-4" style={{ color: "#0c5649" }}>Our Foundation</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">Understanding the challenge, building the solution</p>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -122,7 +122,7 @@ export default function AboutPage() {
       <section className="px-4 lg:px-6 py-12" style={{ backgroundColor: "#0c5649" }}>
         <div className="container-site">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-[rgba(245,245,220,1)] mb-4">Our Impact in Numbers</h2>
+            <h2 className="h2-fluid font-bold text-[rgba(245,245,220,1)] mb-4">Our Impact in Numbers</h2>
             <p className="text-[rgba(245,245,220,0.8)] text-lg">Making a real difference in agricultural communities</p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
@@ -151,7 +151,7 @@ export default function AboutPage() {
       <section className="px-4 lg:px-6 py-16" style={{ backgroundColor: "#f5f5dc" }}>
         <div className="container-site">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6" style={{ color: "#0c5649" }}>How It Works</h2>
+            <h2 className="h2-fluid font-bold mb-6" style={{ color: "#0c5649" }}>How It Works</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">Simple steps, powerful results</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -202,7 +202,7 @@ export default function AboutPage() {
                   <CheckCircle2 className="w-4 h-4 mr-2" style={{ color: "#0c5649" }} />
                   <span className="text-sm font-medium" style={{ color: "#0c5649" }}>Proven Results</span>
                 </div>
-                <h2 className="text-4xl md:text-5xl font-bold mb-6" style={{ color: "#0c5649" }}>Impact & Benefits</h2>
+                <h2 className="h2-fluid font-bold mb-6" style={{ color: "#0c5649" }}>Impact & Benefits</h2>
                 <p className="text-xl text-gray-700 mb-8">Empowering farmers with technology that delivers real, measurable results</p>
               </div>
               

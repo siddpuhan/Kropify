@@ -104,13 +104,13 @@ export default function ContactPage() {
         <div className="absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full bg-emerald-600/10 blur-3xl" />
         <div className="absolute -bottom-48 -left-36 w-[520px] h-[520px] rounded-full bg-lime-400/10 blur-3xl" />
       </div>
-      <div className="container-site py-16 lg:py-24">
+  <div className="container-site py-16 lg:py-24 tight-xs">
         <div className="max-w-3xl mx-auto text-center mb-16 space-y-5">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/60 px-4 py-1 text-[11px] font-medium tracking-wide text-emerald-900 shadow-sm ring-1 ring-emerald-900/10 backdrop-blur">
             <Mail className="w-3.5 h-3.5" /> CONTACT KROPIFY
           </span>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-emerald-950 leading-[1.05]">
-            Let's grow <span className="text-[#0c5649]">together</span>
+          <h1 className="h1-fluid font-bold tracking-tight text-emerald-950">
+            Let&apos;s grow <span className="text-[#0c5649]">together</span>
           </h1>
           <p className="text-gray-700 text-base sm:text-lg max-w-2xl mx-auto">
             Questions, feedback, partnerships or press – we read everything and usually respond within 24 hours.

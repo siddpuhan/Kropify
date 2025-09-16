@@ -140,7 +140,7 @@ export default function DashboardPage() {
                 </div>
               </div>
               <div className="mt-4 h-64 w-full">
-                <ResponsiveContainer width="100%" height="100%">
+                <ResponsiveContainer width="100%" height="100%" minWidth={260}>
                   <LineChart data={chartData} margin={{ left: -10, right: 10, top: 10, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
                     <XAxis dataKey="month" stroke="#065f46" />
@@ -256,7 +256,7 @@ export default function DashboardPage() {
             </CardHeader>
             <CardContent>
               <div className="h-64 w-full">
-                <ResponsiveContainer width="100%" height="100%">
+                <ResponsiveContainer width="100%" height="100%" minWidth={260}>
                   <BarChart data={[{ name: "This Season", mine: convertYield(3.2, unit), district: convertYield(2.7, unit) }]}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
                     <XAxis dataKey="name" stroke="#065f46" />
