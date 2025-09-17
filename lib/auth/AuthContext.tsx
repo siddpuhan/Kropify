@@ -3,7 +3,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { User, onAuthStateChanged } from 'firebase/auth';
 import { auth, isFirebaseConfigured } from '@/firebase';
-import { getUserProfile, UserProfile } from './authService';
+import { ensureUserProfile, getUserProfile, UserProfile } from './authService';
 
 interface AuthContextType {
   user: User | null;
@@ -52,6 +52,16 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       setUser(user);
       if (user) {
+        // Ensure Firestore profile exists (especially for fresh email/password signups)
+        try {
+          await ensureUserProfile(user);
+        } catch (e: any) {
+          // Avoid unhandled promise rejections if Firestore rules block writes
+          console.warn(
+            "ensureUserProfile failed (likely Firestore rules). Update rules to allow users/{uid} self-writes.",
+            e?.message || e
+          );
+        }
         const profile = await getUserProfile(user.uid);
         setUserProfile(profile);
       } else {

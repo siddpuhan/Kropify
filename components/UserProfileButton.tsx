@@ -93,37 +93,75 @@ export function UserProfileButton() {
           </span>
         </button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[480px]">
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-2"><User2 className="w-5 h-5"/> Your Profile</DialogTitle>
+      <DialogContent className="sm:max-w-[520px] border-0 shadow-2xl" style={{ backgroundColor: "#ffffffcc", backdropFilter: "blur(10px)" }}>
+        <DialogHeader className="pb-4">
+          <DialogTitle className="flex items-center gap-2 text-xl font-semibold" style={{ color: "#0c5649" }}>
+            <User2 className="w-6 h-6"/> Your Profile
+          </DialogTitle>
         </DialogHeader>
-        <div className="space-y-4 py-2">
+        <div className="space-y-5 py-2">
           <div className="space-y-2">
-            <Label htmlFor="name">Name</Label>
-            <Input id="name" value={name} onChange={(e)=>setName(e.target.value)} placeholder="Your name" />
+            <Label htmlFor="name" className="text-sm font-medium" style={{ color: "#0c5649" }}>Name</Label>
+            <Input 
+              id="name" 
+              value={name} 
+              onChange={(e)=>setName(e.target.value)} 
+              placeholder="Your name"
+              className="h-12 rounded-xl border-emerald-200 bg-white/70 backdrop-blur-sm focus:border-emerald-400 focus:ring-emerald-200"
+            />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
-            <Input id="email" type="email" value={email} onChange={(e)=>setEmail(e.target.value)} placeholder="you@example.com" />
+            <Label htmlFor="email" className="text-sm font-medium" style={{ color: "#0c5649" }}>Email</Label>
+            <Input 
+              id="email" 
+              type="email" 
+              value={email} 
+              onChange={(e)=>setEmail(e.target.value)} 
+              placeholder="you@example.com"
+              className="h-12 rounded-xl border-emerald-200 bg-white/70 backdrop-blur-sm focus:border-emerald-400 focus:ring-emerald-200"
+            />
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="currentPassword">Current password</Label>
-              <Input id="currentPassword" type="password" value={currentPassword} onChange={(e)=>setCurrentPassword(e.target.value)} placeholder="••••••" />
+              <Label htmlFor="currentPassword" className="text-sm font-medium" style={{ color: "#0c5649" }}>Current password</Label>
+              <Input 
+                id="currentPassword" 
+                type="password" 
+                value={currentPassword} 
+                onChange={(e)=>setCurrentPassword(e.target.value)} 
+                placeholder="••••••"
+                className="h-12 rounded-xl border-emerald-200 bg-white/70 backdrop-blur-sm focus:border-emerald-400 focus:ring-emerald-200"
+              />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="newPassword">New password</Label>
-              <Input id="newPassword" type="password" value={newPassword} onChange={(e)=>setNewPassword(e.target.value)} placeholder="••••••" />
+              <Label htmlFor="newPassword" className="text-sm font-medium" style={{ color: "#0c5649" }}>New password</Label>
+              <Input 
+                id="newPassword" 
+                type="password" 
+                value={newPassword} 
+                onChange={(e)=>setNewPassword(e.target.value)} 
+                placeholder="••••••"
+                className="h-12 rounded-xl border-emerald-200 bg-white/70 backdrop-blur-sm focus:border-emerald-400 focus:ring-emerald-200"
+              />
             </div>
           </div>
-          {error && <p className="text-sm text-red-600">{error}</p>}
-          {success && <p className="text-sm text-green-600">{success}</p>}
+          {error && <p className="text-sm font-medium text-red-600 bg-red-50 px-3 py-2 rounded-lg">{error}</p>}
+          {success && <p className="text-sm font-medium text-emerald-600 bg-emerald-50 px-3 py-2 rounded-lg">{success}</p>}
         </div>
-        <DialogFooter className="flex items-center justify-between gap-3">
-          <Button variant="outline" onClick={onSignOut}>
+        <DialogFooter className="flex items-center justify-between gap-3 pt-4">
+          <Button 
+            variant="outline" 
+            onClick={onSignOut}
+            className="rounded-full px-6 py-2 border-emerald-300 text-emerald-700 hover:bg-emerald-50"
+          >
             <LogOut className="w-4 h-4 mr-2"/> Sign out
           </Button>
-          <Button onClick={onSave} disabled={saving}>
+          <Button 
+            onClick={onSave} 
+            disabled={saving}
+            className="rounded-full px-6 py-2 text-white hover:opacity-90"
+            style={{ backgroundColor: "#0c5649" }}
+          >
             {saving ? <><Loader2 className="w-4 h-4 animate-spin mr-2"/>Saving</> : "Save changes"}
           </Button>
         </DialogFooter>

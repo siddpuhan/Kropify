@@ -13,4 +13,27 @@
 2) Install deps and run
 - Use Node 18+.
 
+```sh
+pnpm install
+pnpm run dev
+```
+
 Optional: If you don't want to configure Firebase yet, the app will still start but auth features will be inactive.
+
+## Firestore setup (required for profile writes)
+
+In Firebase Console → Build → Firestore Database → Rules, publish the following so users can manage their own profile doc under `users/{uid}`:u 
+```
+rules version = '2';
+service cloud.firestore {
+	match /databases/{database}/documents {
+		match /users/{uid} {
+			 request.auth.uid == uid;
+		}
+	}
+}
+```
+
+Verify:
+- Sign up with name, email, password
+- In Firestore → `users` collection, a doc at `users/{uid}` should contain `name`, `email`, `uid`, `createdAt`, `updatedAt`

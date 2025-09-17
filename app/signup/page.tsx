@@ -30,9 +30,11 @@ export default function SignupPage() {
     setLoading(true)
     setError("")
     try {
+      console.log("Submitting signup with data:", { name, email }); // Debug log
       await signUpWithEmail({ name, email, password })
       router.push("/")
     } catch (err: any) {
+      console.error("Signup error:", err); // Debug log
       setError(err.message || "Failed to create account")
     } finally {
       setLoading(false)

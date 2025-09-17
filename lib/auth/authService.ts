@@ -50,11 +50,22 @@ export const signUpWithEmail = async (signupData: SignupData): Promise<UserCrede
     const db = getDbOrThrow();
     const { email, password, name } = signupData;
     
+    console.log("Signing up user with data:", { email, name }); // Debug log
+    
     // Create user account
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
     const user = userCredential.user;
 
-    // Create user profile in Firestore
+    // Also set displayName in Firebase Auth so it appears in Authentication list
+    try {
+      await fbUpdateProfile(user, { displayName: name });
+    } catch (e) {
+      // non-blocking; Firestore will still have the name
+      console.warn("Failed to set auth displayName:", e);
+    }
+
+    // Create user profile in Firestore (users collection)
+    const docRef = doc(db, "users", user.uid);
     const userProfile: UserProfile = {
       uid: user.uid,
       email: user.email!,
@@ -63,7 +74,19 @@ export const signUpWithEmail = async (signupData: SignupData): Promise<UserCrede
       updatedAt: Timestamp.now()
     };
 
-  await setDoc(doc(db, "users", user.uid), userProfile);
+    console.log("Creating Firestore document with profile:", userProfile); // Debug log
+    
+    // Use merge to be safe if doc was pre-created elsewhere
+    await setDoc(docRef, userProfile, { merge: true });
+
+    // Verify write and backfill name if missing
+    const written = await getDoc(docRef);
+    if (!written.exists() || !written.data()?.name) {
+      console.warn("User profile missing or name absent after write; patching...");
+      await setDoc(docRef, { name, email: user.email!, updatedAt: Timestamp.now() }, { merge: true });
+    }
+    
+    console.log("User profile saved to Firestore successfully"); // Debug log
     
     return userCredential;
   } catch (error) {
@@ -112,6 +135,36 @@ export const signInWithGoogle = async (): Promise<UserCredential> => {
   } catch (error) {
     console.error("Error signing in with Google:", error);
     throw error;
+  }
+};
+
+// Ensure a user profile doc exists; creates it if missing
+export const ensureUserProfile = async (user: User): Promise<void> => {
+  const db = getDbOrThrow();
+  const userRef = doc(db, "users", user.uid);
+  const snap = await getDoc(userRef);
+  if (!snap.exists()) {
+    const profile: UserProfile = {
+      uid: user.uid,
+      email: user.email || "",
+      name: user.displayName || "User",
+      createdAt: Timestamp.now(),
+      updatedAt: Timestamp.now(),
+    };
+    await setDoc(userRef, profile);
+    return;
+  }
+  // Backfill missing fields if needed
+  const data = snap.data() as Partial<UserProfile>;
+  const patch: Partial<UserProfile> = {};
+  if ((!data.name || data.name === "User") && (user.displayName || user.email)) {
+    patch.name = user.displayName || user.email || "User";
+  }
+  if (!data.email && user.email) {
+    patch.email = user.email;
+  }
+  if (Object.keys(patch).length) {
+    await setDoc(userRef, { ...patch, updatedAt: Timestamp.now() }, { merge: true });
   }
 };
 
