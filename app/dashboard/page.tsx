@@ -76,8 +76,12 @@ export default function DashboardPage() {
           <div className="flex items-center justify-between gap-4 flex-wrap">
             <h1 className="text-5xl font-bold tracking-tight text-emerald-5000">Dashboard</h1>
             {!loading && user && (
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 px-5 py-3 rounded-full bg-emerald-50/80 backdrop-blur-sm border border-emerald-900/5 shadow-sm">
                 <UserProfileButton />
+                <div className="leading-tight pr-2">
+                  <p className="font-semibold text-emerald-900 text-sm">{userProfile?.name || user.displayName || "User"}</p>
+                  <p className="text-emerald-700 text-xs truncate max-w-[180px]">{user.email}</p>
+                </div>
               </div>
             )}
           </div>
