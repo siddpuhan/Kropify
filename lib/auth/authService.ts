@@ -3,6 +3,11 @@ import {
   signInWithEmailAndPassword, 
   signInWithPopup, 
   signOut,
+  updateEmail as fbUpdateEmail,
+  updatePassword as fbUpdatePassword,
+  reauthenticateWithCredential,
+  EmailAuthProvider,
+  updateProfile as fbUpdateProfile,
   User,
   UserCredential
 } from "firebase/auth";
@@ -150,4 +155,46 @@ export const updateUserProfile = async (uid: string, profileData: Partial<UserPr
     console.error("Error updating user profile:", error);
     throw error;
   }
+};
+
+// Reauthenticate current user with password (required for sensitive updates like email/password)
+export const reauthenticateWithPassword = async (email: string, currentPassword: string): Promise<void> => {
+  const auth = getAuthOrThrow();
+  const user = auth.currentUser;
+  if (!user) throw new Error("No authenticated user");
+  const credential = EmailAuthProvider.credential(email, currentPassword);
+  await reauthenticateWithCredential(user, credential);
+};
+
+// Update display name in Firebase Auth (optional) and Firestore profile
+export const updateUserName = async (uid: string, name: string): Promise<void> => {
+  const auth = getAuthOrThrow();
+  const user = auth.currentUser;
+  if (!user) throw new Error("No authenticated user");
+  try {
+    // Update auth display name (non-blocking if fails)
+    await fbUpdateProfile(user, { displayName: name }).catch(() => {});
+  } catch {}
+  await updateUserProfile(uid, { name });
+};
+
+// Update email in Auth and Firestore (requires reauth)
+export const updateUserEmail = async (uid: string, currentEmail: string, currentPassword: string, newEmail: string): Promise<void> => {
+  const auth = getAuthOrThrow();
+  const db = getDbOrThrow();
+  const user = auth.currentUser;
+  if (!user) throw new Error("No authenticated user");
+  await reauthenticateWithPassword(currentEmail, currentPassword);
+  await fbUpdateEmail(user, newEmail);
+  // Mirror in Firestore
+  await setDoc(doc(db, "users", uid), { email: newEmail, updatedAt: Timestamp.now() }, { merge: true });
+};
+
+// Update password in Auth (requires reauth)
+export const updateUserPassword = async (currentEmail: string, currentPassword: string, newPassword: string): Promise<void> => {
+  const auth = getAuthOrThrow();
+  const user = auth.currentUser;
+  if (!user) throw new Error("No authenticated user");
+  await reauthenticateWithPassword(currentEmail, currentPassword);
+  await fbUpdatePassword(user, newPassword);
 };

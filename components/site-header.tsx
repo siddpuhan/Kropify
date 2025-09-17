@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Menu, X } from "lucide-react"
 import { useAuth } from "@/lib/auth/AuthContext"
+import { UserProfileButton } from "@/components/UserProfileButton"
 
 export function SiteHeader() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -109,6 +110,7 @@ export function SiteHeader() {
               </Link>
             </>
           )}
+          {!loading && user && <UserProfileButton />}
         </div>
 
         {/* Mobile Menu Toggle */}
@@ -150,6 +152,12 @@ export function SiteHeader() {
                   Dashboard
                 </Link>
               </li>
+              {!loading && user && (
+                <li className="pt-2 flex items-center">
+                  <UserProfileButton />
+                  <span className="ml-3 text-sm opacity-80">Profile</span>
+                </li>
+              )}
             </ul>
           </nav>
         </div>
