@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Button } from "@/components/ui/button"
 import { useToast } from "@/hooks/use-toast"
-import BackArrow from "@/components/BackArrow"
+// BackArrow removed
 import { 
   Mail, 
   Phone, 
@@ -145,7 +145,7 @@ export default function ContactPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-lime-50">
-      <BackArrow />
+  {/* BackArrow removed */}
 
       <div className="container mx-auto px-4 py-12 pt-24">
         {/* Header */}

@@ -3,12 +3,12 @@
 import Image from "next/image"
 import Link from "next/link"
 import { CheckCircle2, Sprout, Brain, CloudSun, Smartphone, Languages, Droplets, Bug, LineChart, ArrowRight, Target, Users, Lightbulb } from "lucide-react"
-import BackArrow from "@/components/BackArrow"
+// BackArrow removed
 
 export default function AboutPage() {
   return (
     <div className="min-h-screen" style={{ backgroundColor: "#f5f5dc" }}>
-      <BackArrow />
+  {/* BackArrow removed */}
       {/* Enhanced Header with gradient and animation */}
       <section className="relative overflow-hidden">
         {/* Gradient background */}

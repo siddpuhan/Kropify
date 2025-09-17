@@ -1,14 +1,28 @@
 "use client"
 
 import Link from "next/link"
-import { useState } from "react"
+import { useEffect, useMemo, useState } from "react"
+import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Menu, X } from "lucide-react"
 import { useAuth } from "@/lib/auth/AuthContext"
 
 export function SiteHeader() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [mounted, setMounted] = useState(false)
   const { user, loading } = useAuth()
+  const pathname = usePathname()
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  // Avoid SSR/CSR mismatch by rendering nothing until after mount
+  if (!mounted) return null
+
+  // Hide header on auth routes
+  const hideHeader = pathname === "/login" || pathname === "/signup"
+  if (hideHeader) return null
 
   return (
     <header className="relative px-4 lg:px-6 py-4 flex items-center" style={{ backgroundColor: "#d2ddc7" }}>

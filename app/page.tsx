@@ -13,6 +13,12 @@ export default function HomePage() {
   const [isAutoPlaying, setIsAutoPlaying] = useState(true)
   const { user, userProfile, loading } = useAuth()
   const router = useRouter()
+  const [mounted, setMounted] = useState(false)
+
+  // Ensure server and client initial render match to avoid hydration issues
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   const galleryImages = [
     {
@@ -65,8 +71,8 @@ export default function HomePage() {
 
   // Removed body scroll lock effect since login modal is removed
 
-  // While deciding redirect (loading auth) show nothing to avoid flicker.
-  if (loading) {
+  // While deciding redirect (loading auth) show nothing to avoid flicker and hydration mismatch
+  if (!mounted || loading) {
     return null
   }
 

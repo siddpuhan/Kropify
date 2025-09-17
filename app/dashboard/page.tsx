@@ -19,7 +19,7 @@ import { CloudRain, Droplets, Leaf, ThermometerSun, AlertTriangle, Sprout, User,
 import { useAuth } from "@/lib/auth/AuthContext"
 import { signOutUser } from "@/lib/auth/authService"
 import Head from 'next/head'
-import BackArrow from "@/components/BackArrow"
+// BackArrow removed
 
 type Unit = "tons/ha" | "kg/acre"
 
@@ -76,8 +76,7 @@ export default function DashboardPage() {
       <Head>
         <link href="https://fonts.cdnfonts.com/css/sansation" rel="stylesheet" />
       </Head>
-      <main className="min-h-screen w-full" style={{ background: "linear-gradient(180deg,#d2ddc7 0%, #f5f5dc 100%)", fontFamily: '"Sansation Light", "Sansation", Arial, sans-serif' }}>
-      <BackArrow />
+  <main className="min-h-screen w-full" style={{ background: "linear-gradient(180deg,#d2ddc7 0%, #f5f5dc 100%)", fontFamily: '"Sansation Light", "Sansation", Arial, sans-serif' }}>
       <div className="mx-auto max-w-7xl px-4 py-8 lg:px-6 lg:py-10">
         {/* Page title */}
         <div className="mb-6">
