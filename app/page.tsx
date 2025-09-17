@@ -5,14 +5,12 @@ import Link from "next/link"
 import { ArrowRight, ChevronLeft, ChevronRight, Play, Pause } from "lucide-react"
 import Image from "next/image"
 import { useState, useEffect } from "react"
-import { useRouter } from "next/navigation"
 import { useAuth } from "@/lib/auth/AuthContext"
 
 export default function HomePage() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const [isAutoPlaying, setIsAutoPlaying] = useState(true)
   const { user, userProfile, loading } = useAuth()
-  const router = useRouter()
   const [mounted, setMounted] = useState(false)
 
   // Ensure server and client initial render match to avoid hydration issues
@@ -44,12 +42,7 @@ export default function HomePage() {
     return () => clearInterval(interval)
   }, [galleryImages.length, isAutoPlaying])
 
-  // Redirect authenticated users straight to dashboard
-  useEffect(() => {
-    if (!loading && user) {
-      router.replace('/dashboard')
-    }
-  }, [loading, user, router])
+  // Do not auto-redirect logged-in users; allow visiting the landing page via Home
 
   const nextImage = () => {
     setCurrentImageIndex((prevIndex) => (prevIndex + 1) % galleryImages.length)
@@ -76,10 +69,7 @@ export default function HomePage() {
     return null
   }
 
-  // If user exists we already triggered replace; render nothing to prevent profile bar flash
-  if (user) {
-    return null
-  }
+  // Render landing for both guests and logged-in users
 
   return (
     <>

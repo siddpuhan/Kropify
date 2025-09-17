@@ -15,7 +15,8 @@ import {
   Bar,
   Legend,
 } from "recharts"
-import { CloudRain, Droplets, Leaf, ThermometerSun, AlertTriangle, Sprout } from "lucide-react"
+import { CloudRain, Droplets, Leaf, ThermometerSun, AlertTriangle, Sprout, Home } from "lucide-react"
+import Link from "next/link"
 import { useAuth } from "@/lib/auth/AuthContext"
 import { UserProfileButton } from "@/components/UserProfileButton"
 import Head from 'next/head'
@@ -72,20 +73,29 @@ export default function DashboardPage() {
       <div className="mx-auto max-w-7xl px-4 py-8 lg:px-6 lg:py-10">
         {/* Page title */}
         <div className="mb-6">
-          {/* Heading row with optional profile pill */}
+          {/* Heading row */}
           <div className="flex items-center justify-between gap-4 flex-wrap">
             <h1 className="text-5xl font-bold tracking-tight text-emerald-5000">Dashboard</h1>
             {!loading && user && (
-              <div className="flex items-center gap-3 px-5 py-3 rounded-full bg-emerald-50/80 backdrop-blur-sm border border-emerald-900/5 shadow-sm">
+              <div className="flex items-center gap-3 relative z-10">
+                <Link
+                  href="/"
+                  aria-label="Go to Home"
+                  className="h-11 rounded-full inline-flex items-center gap-2 border border-black/50 px-2 pr-4 shadow-sm hover:opacity-90 transition cursor-pointer text-white"
+                  style={{ backgroundColor: "#0c5649" }}
+                >
+                  <span className="w-8 h-8 rounded-full flex items-center justify-center border border-black/50 bg-white">
+                    <Home className="w-4 h-4 text-black/80" />
+                  </span>
+                  <span className="hidden sm:block max-w-[100px] truncate text-white text-sm font-medium">
+                    Home
+                  </span>
+                </Link>
                 <UserProfileButton />
-                <div className="leading-tight pr-2">
-                  <p className="font-semibold text-emerald-900 text-sm">{userProfile?.name || user.displayName || "User"}</p>
-                  <p className="text-emerald-700 text-xs truncate max-w-[180px]">{user.email}</p>
-                </div>
               </div>
             )}
           </div>
-          {/* Unit toggle now placed below heading */}
+          {/* Unit toggle */}
           <div className="mt-4 inline-flex rounded-full bg-white/70 p-1 shadow-sm">
             <Button
               variant={unit === "tons/ha" ? "default" : "ghost"}
@@ -253,6 +263,7 @@ export default function DashboardPage() {
             </CardContent>
           </Card>
         </div>
+        {/* Home button is placed next to profile on header */}
       </div>
       </main>
     </>

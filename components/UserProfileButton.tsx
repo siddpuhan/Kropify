@@ -1,5 +1,7 @@
 "use client"
 
+import { User as UserIcon } from "lucide-react";
+
 import { useState } from "react"
 import { useAuth } from "@/lib/auth/AuthContext"
 import { Button } from "@/components/ui/button"
@@ -36,7 +38,7 @@ export function UserProfileButton() {
 
   if (loading || !user) return null
 
-  const initial = (userProfile?.name || user.displayName || user.email || "U").trim().charAt(0).toUpperCase()
+  // Avatar in pill shows an icon instead of initial letter
 
   const onSave = async () => {
     if (!user) return
@@ -84,12 +86,15 @@ export function UserProfileButton() {
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
         <button
-          className="w-10 h-10 rounded-full flex items-center justify-center border border-black/50 shadow-sm"
-          style={{ backgroundColor: "#0c5649" }}
+          className="h-11 rounded-full flex items-center gap-2 border border-black/50 px-2 pr-4 shadow-sm hover:opacity-90 transition text-white"
           aria-label="Open profile"
+          style={{ backgroundColor: "#0c5649" }}
         >
-          <span className="text-white font-semibold">
-            {initial}
+          <span className="w-8 h-8 rounded-full flex items-center justify-center border border-black/50 bg-white">
+            <UserIcon className="w-4 h-4 text-black/80" />
+          </span>
+          <span className="hidden sm:block max-w-[140px] truncate text-white text-sm font-medium">
+            {userProfile?.name || user.displayName || user.email || "Profile"}
           </span>
         </button>
       </DialogTrigger>

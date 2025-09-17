@@ -21,7 +21,7 @@ export function SiteHeader() {
   // Avoid SSR/CSR mismatch by rendering nothing until after mount
   if (!mounted) return null
 
-  // Hide header on auth routes
+  // Hide header on auth and dashboard routes to avoid duplication; show on landing and static pages
   const hideHeader =
     pathname === "/login" ||
     pathname === "/signup" ||
@@ -83,8 +83,11 @@ export function SiteHeader() {
         </ul>
       </nav>
 
-      {/* Desktop Auth */}
+      {/* Auth actions */}
       <div className="flex items-center gap-4 ml-auto">
+        {!loading && user && <UserProfileButton />}
+
+        {/* Desktop login/signup for guests */}
         <div className="hidden lg:flex items-center gap-4">
           {!loading && !user && (
             <>
@@ -110,7 +113,6 @@ export function SiteHeader() {
               </Link>
             </>
           )}
-          {!loading && user && <UserProfileButton />}
         </div>
 
         {/* Mobile Menu Toggle */}
