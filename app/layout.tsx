@@ -4,6 +4,7 @@ import { Raleway } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 import { AuthProvider } from "@/lib/auth/AuthContext"
+import { SiteHeader } from "@/components/site-header"
 import "./globals.css"
 
 const raleway = Raleway({
@@ -27,6 +28,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`font-sans ${raleway.variable} antialiased`}>
         <AuthProvider>
+          <SiteHeader />
           <Suspense fallback={null}>{children}</Suspense>
         </AuthProvider>
         <Analytics />

@@ -11,7 +11,7 @@ export function SiteHeader() {
   const { user, loading } = useAuth()
 
   return (
-    <header className="relative px-4 lg:px-6 py-4 flex items-center" style={{ background: "transparent" }}>
+    <header className="relative px-4 lg:px-6 py-4 flex items-center" style={{ backgroundColor: "#d2ddc7" }}>
       {/* Logo */}
       <div className="flex items-center gap-2 shrink-0">
         <div

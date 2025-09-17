@@ -2,27 +2,17 @@
 
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
-import { ArrowRight, Menu, X, ChevronLeft, ChevronRight, Play, Pause, LogOut, User } from "lucide-react"
+import { ArrowRight, ChevronLeft, ChevronRight, Play, Pause } from "lucide-react"
 import Image from "next/image"
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { useAuth } from "@/lib/auth/AuthContext"
-import { signOutUser } from "@/lib/auth/authService"
 
 export default function HomePage() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isAutoPlaying, setIsAutoPlaying] = useState(true)
   const { user, userProfile, loading } = useAuth()
   const router = useRouter()
-
-  const handleSignOut = async () => {
-    try {
-      await signOutUser()
-    } catch (error) {
-      console.error("Error signing out:", error)
-    }
-  }
 
   const galleryImages = [
     {
@@ -89,159 +79,8 @@ export default function HomePage() {
     <>
     {/* Main Content */}
   <div className={`min-h-screen transition-all duration-300 tight-xs`} style={{ backgroundColor: "#d2ddc7" }}>
-        {/* Header */}
-  <header className="relative px-4 lg:px-6 py-4 flex items-center">
-  {/* Logo */}
-  <div className="flex items-center gap-2 shrink-0">
-          <div
-            className="w-12 h-12 rounded-full flex items-center justify-center"
-            style={{ backgroundColor: "#0c5649" }}
-          >
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="text-white"
-            >
-              <path d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z" fill="currentColor" />
-              <path d="M12 16C12 16 8 18 8 22H16C16 18 12 16 12 16Z" fill="currentColor" />
-            </svg>
-          </div>
-          <span className="text-xl lg:text-2xl font-bold" style={{ color: "#0c5649" }}>
-            KROPIFY
-          </span>
-        </div>
-
-        {/* Desktop Navigation (centered) */}
-        <nav
-          className="hidden lg:block absolute left-1/2 -translate-x-1/2 rounded-full px-10 py-3 border border-[rgba(0,0,0,1)] leading-5 shadow-sm"
-          style={{ backgroundColor: "#0c5649", borderRadius:"50px" }}
-        >
-          <ul className="flex items-center gap-10 text-white font-extralight">
-            <li>
-              <a href="#" className="hover:text-emerald-200 transition-colors text-[rgba(255,255,255,1)] leading-3">
-                Home
-              </a>
-            </li>
-            <li>
-              <Link href="/about" className="hover:text-emerald-200 transition-colors">
-                About
-              </Link>
-            </li>
-            <li>
-              <Link href="/contact" className="hover:text-emerald-200 transition-colors">
-                Contact Us
-              </Link>
-            </li>
-            <li>
-              <Link href="/dashboard" className="hover:text-emerald-200 transition-colors">
-                Dashboard
-              </Link>
-            </li>
-          </ul>
-        </nav>
-
-  {/* Desktop Auth Section & Mobile Menu Button */}
-  <div className="flex items-center gap-4 ml-auto">
-          {/* Desktop Auth Section */}
-          <div className="hidden lg:flex items-center gap-4">
-            {/* Auth buttons only show when not logged in (logged-in users redirected before render) */}
-            {!loading && !user && (
-              <>
-                <Link href="/login">
-                  <Button
-                    className="text-black font-semibold border-solid border border-[rgba(0,0,0,1)] transition-colors"
-                    style={{ backgroundColor: "#b5E769", borderRadius: "50px", width: "120px", height: "48px" }}
-                    onMouseEnter={e => e.currentTarget.style.backgroundColor = '#f5f5dc'}
-                    onMouseLeave={e => e.currentTarget.style.backgroundColor = '#b5E769'}
-                  >
-                    Login
-                  </Button>
-                </Link>
-                <Link href="/signup">
-                  <Button
-                    className="text-black font-semibold border-solid border border-[rgba(0,0,0,1)] transition-colors"
-                    style={{ backgroundColor: "#b5E769", borderRadius: "50px", width: "120px", height: "48px" }}
-                    onMouseEnter={e => e.currentTarget.style.backgroundColor = '#f5f5dc'}
-                    onMouseLeave={e => e.currentTarget.style.backgroundColor = '#b5E769'}
-                  >
-                    Sign Up
-                  </Button>
-                </Link>
-              </>
-            )}
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="lg:hidden p-2 rounded-md"
-            style={{ backgroundColor: "#0c5649" }}
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle mobile menu"
-          >
-            {isMobileMenuOpen ? (
-              <X className="w-6 h-6 text-white" />
-            ) : (
-              <Menu className="w-6 h-6 text-white" />
-            )}
-          </button>
-        </div>
-
-        {/* Mobile Navigation Dropdown */}
-        {isMobileMenuOpen && (
-          <div
-            className="absolute top-full left-0 right-0 z-50 lg:hidden mt-2 mx-4 rounded-2xl border border-[rgba(0,0,0,0.1)] shadow-lg"
-            style={{ backgroundColor: "#0c5649" }}
-          >
-            <nav className="p-6">
-              <ul className="space-y-4 text-white font-extralight">
-                <li>
-                  <a 
-                    href="#" 
-                    className="block py-2 hover:text-emerald-200 transition-colors"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    Home
-                  </a>
-                </li>
-                <li>
-                  <Link 
-                    href="/about" 
-                    className="block py-2 hover:text-emerald-200 transition-colors"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    About
-                  </Link>
-                </li>
-                <li>
-                  <Link 
-                    href="/contact" 
-                    className="block py-2 hover:text-emerald-200 transition-colors"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    Contact Us
-                  </Link>
-                </li>
-                <li>
-                  <Link 
-                    href="/dashboard" 
-                    className="block py-2 hover:text-emerald-200 transition-colors"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    Dashboard
-                  </Link>
-                </li>
-                {/* Login button removed from mobile menu */}
-              </ul>
-            </nav>
-          </div>
-        )}
-      </header>
-
       {/* Main Content */}
-  <main className="px-4 lg:px-6 py-8 lg:py-12 tight-xs">
+      <main className="px-4 lg:px-6 py-8 lg:py-12 tight-xs">
         <div className="container-site">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center lg:items-end min-h-[500px] lg:min-h-[600px]">
             {/* Left Content */}
