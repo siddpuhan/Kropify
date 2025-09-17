@@ -21,7 +21,11 @@ export function SiteHeader() {
   if (!mounted) return null
 
   // Hide header on auth routes
-  const hideHeader = pathname === "/login" || pathname === "/signup"
+  const hideHeader =
+    pathname === "/login" ||
+    pathname === "/signup" ||
+    pathname === "/dashboard" ||
+    pathname.startsWith("/dashboard/")
   if (hideHeader) return null
 
   return (
