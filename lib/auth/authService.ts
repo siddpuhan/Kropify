@@ -28,10 +28,6 @@ export interface UserProfile {
   uid: string;
   email: string;
   name: string;
-  farmLocation?: string;
-  farmSize?: string;
-  sowingDate?: Date;
-  irrigationType?: string;
   createdAt: Timestamp;
   updatedAt: Timestamp;
 }
@@ -40,10 +36,6 @@ export interface SignupData {
   name: string;
   email: string;
   password: string;
-  farmLocation?: string;
-  farmSize?: string;
-  sowingDate?: Date;
-  irrigationType?: string;
 }
 
 // Sign up with email and password
@@ -51,7 +43,7 @@ export const signUpWithEmail = async (signupData: SignupData): Promise<UserCrede
   try {
     const auth = getAuthOrThrow();
     const db = getDbOrThrow();
-    const { email, password, ...profileData } = signupData;
+    const { email, password, name } = signupData;
     
     // Create user account
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
@@ -61,11 +53,7 @@ export const signUpWithEmail = async (signupData: SignupData): Promise<UserCrede
     const userProfile: UserProfile = {
       uid: user.uid,
       email: user.email!,
-      name: profileData.name,
-      farmLocation: profileData.farmLocation,
-      farmSize: profileData.farmSize,
-      sowingDate: profileData.sowingDate,
-      irrigationType: profileData.irrigationType,
+      name,
       createdAt: Timestamp.now(),
       updatedAt: Timestamp.now()
     };

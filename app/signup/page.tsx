@@ -3,84 +3,37 @@
 import Image from "next/image"
 import Link from "next/link"
 import { useEffect, useState } from "react"
-import { format } from "date-fns"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Calendar } from "@/components/ui/calendar"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { CalendarIcon, Eye, EyeOff, Loader2 } from "lucide-react"
-import { signUpWithEmail, signInWithGoogle } from "@/lib/auth/authService"
+import { Eye, EyeOff, Loader2 } from "lucide-react"
+import { signUpWithEmail } from "@/lib/auth/authService"
 import { useAuth } from "@/lib/auth/AuthContext"
-import { GoogleAuthButton } from "@/components/GoogleAuthButton"
 
 export default function SignupPage() {
-  const [step, setStep] = useState(1)
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [showPassword, setShowPassword] = useState(false)
-  const [farmLocation, setFarmLocation] = useState("")
-  const [farmSize, setFarmSize] = useState("")
-  const [sowingDate, setSowingDate] = useState<Date | undefined>(undefined)
-  const [isSowingCalendarOpen, setIsSowingCalendarOpen] = useState(false)
-  const [irrigationType, setIrrigationType] = useState<string>("")
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
   const router = useRouter()
   const { user } = useAuth()
 
-  // Simple preset heights for smooth container resize (approx per step)
-  const stepHeights = [340, 430, 260]
-  const currentHeight = stepHeights[step - 1]
-
   useEffect(() => {
     if (user) router.push("/")
   }, [user, router])
-
-  const irrigationOptions = [
-    "Surface irrigation",
-    "Drip irrigation",
-    "Sprinkler irrigation",
-    "Center pivot irrigation",
-    "Furrow irrigation",
-    "Flood irrigation",
-    "Subsurface drip irrigation (SDI)",
-    "Manual watering",
-  ]
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
     setLoading(true)
     setError("")
     try {
-      await signUpWithEmail({
-        name,
-        email,
-        password,
-        farmLocation: farmLocation || undefined,
-        farmSize: farmSize || undefined,
-        sowingDate,
-        irrigationType: irrigationType || undefined,
-      })
+      await signUpWithEmail({ name, email, password })
       router.push("/")
     } catch (err: any) {
       setError(err.message || "Failed to create account")
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  async function handleGoogleSignUp() {
-    setLoading(true)
-    setError("")
-    try {
-      await signInWithGoogle()
-      router.push("/")
-    } catch (err: any) {
-      setError(err.message || "Failed to sign up with Google")
     } finally {
       setLoading(false)
     }
@@ -114,90 +67,28 @@ export default function SignupPage() {
               </div>
             )}
 
-            <form onSubmit={onSubmit} className="relative">
-              {/* Animated height wrapper */}
-              <div
-                className="relative transition-[height] duration-500 ease-in-out"
-                style={{ height: currentHeight }}
-              >
-                {/* Step 1 */}
-                <div className={`absolute inset-0 transition-opacity duration-500 ${step === 1 ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
-                  <div className="space-y-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="name" className="text-emerald-100 text-xs uppercase tracking-wider">Full Name</Label>
-                      <Input id="name" value={name} onChange={(e)=>setName(e.target.value)} placeholder="Your name" required disabled={loading} className="h-10" />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="email" className="text-emerald-100 text-xs uppercase tracking-wider">Email</Label>
-                      <Input id="email" type="email" value={email} onChange={(e)=>setEmail(e.target.value)} placeholder="you@example.com" required disabled={loading} className="h-10" />
-                    </div>
-                    <div className="space-y-2 relative">
-                      <Label htmlFor="password" className="text-emerald-100 text-xs uppercase tracking-wider">Password</Label>
-                      <Input id="password" type={showPassword? 'text':'password'} value={password} onChange={(e)=>setPassword(e.target.value)} placeholder="••••••" required className="h-10 pr-9" />
-                      <button type="button" onClick={()=>setShowPassword(s=>!s)} className="absolute right-2 top-[30px] text-gray-300 hover:text-white" aria-label={showPassword? 'Hide password':'Show password'}>{showPassword? <EyeOff className="w-4 h-4"/>:<Eye className="w-4 h-4"/>}</button>
-                    </div>
-                  </div>
-                </div>
-                {/* Step 2 */}
-                <div className={`absolute inset-0 transition-opacity duration-500 ${step === 2 ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
-                  <div className="space-y-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="farmLocation" className="text-emerald-100 text-xs uppercase tracking-wider">Farm Location</Label>
-                      <Input id="farmLocation" value={farmLocation} onChange={(e)=>setFarmLocation(e.target.value)} placeholder="City, State / District" className="h-10" />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="farmSize" className="text-emerald-100 text-xs uppercase tracking-wider">Farm Size</Label>
-                      <Input id="farmSize" value={farmSize} onChange={(e)=>setFarmSize(e.target.value)} placeholder="e.g. 5 acres" className="h-10" />
-                    </div>
-                    <div className="space-y-2">
-                      <Label className="text-emerald-100 text-xs uppercase tracking-wider">Sowing Date</Label>
-                      <Popover open={isSowingCalendarOpen} onOpenChange={setIsSowingCalendarOpen}>
-                        <PopoverTrigger>
-                          <Button type="button" variant="outline" className="w-full h-10 justify-between">
-                            {sowingDate ? format(sowingDate,'PPP') : 'Select date'}
-                            <CalendarIcon className="w-4 h-4" />
-                          </Button>
-                        </PopoverTrigger>
-                        <PopoverContent side="bottom" align="start" className="w-auto p-2 bg-white">
-                          <Calendar mode="single" selected={sowingDate} onSelect={(d)=>{setSowingDate(d); setIsSowingCalendarOpen(false)}} disabled={(d)=> d> new Date() || d < new Date('1900-01-01')} initialFocus />
-                        </PopoverContent>
-                      </Popover>
-                    </div>
-                    <div className="space-y-2">
-                      <Label className="text-emerald-100 text-xs uppercase tracking-wider">Irrigation Type</Label>
-                      <Select value={irrigationType} onValueChange={setIrrigationType}>
-                        <SelectTrigger className="h-10"><SelectValue placeholder="Select method" /></SelectTrigger>
-                        <SelectContent>{irrigationOptions.map(o=> <SelectItem key={o} value={o}>{o}</SelectItem>)}</SelectContent>
-                      </Select>
-                    </div>
-                  </div>
-                </div>
-                {/* Step 3 */}
-                <div className={`absolute inset-0 transition-opacity duration-500 ${step === 3 ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
-                  <div className="space-y-3 text-emerald-100">
-                    <h2 className="text-lg font-semibold">Review your details</h2>
-                    <ul className="text-xs space-y-1">
-                      <li><b>Name:</b> {name || '-'}</li>
-                      <li><b>Email:</b> {email || '-'}</li>
-                      <li><b>Farm Location:</b> {farmLocation || '-'}</li>
-                      <li><b>Farm Size:</b> {farmSize || '-'}</li>
-                      <li><b>Sowing Date:</b> {sowingDate ? format(sowingDate,'PPP') : '-'}</li>
-                      <li><b>Irrigation:</b> {irrigationType || '-'}</li>
-                    </ul>
-                  </div>
-                </div>
+            <form onSubmit={onSubmit} className="relative space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="name" className="text-emerald-100 text-xs uppercase tracking-wider">Full Name</Label>
+                <Input id="name" value={name} onChange={(e)=>setName(e.target.value)} placeholder="Your name" required disabled={loading} className="h-10" />
               </div>
-
-              {/* Navigation */}
-              <div className="mt-6 flex items-center justify-between">
-                {step > 1 && <Button type="button" variant="outline" size="sm" onClick={()=>setStep(s=>s-1)} disabled={loading}>Back</Button>}
-                <div className="flex-1" />
-                {step < 3 && <Button type="button" size="sm" onClick={()=>setStep(s=>s+1)} disabled={loading}>Next</Button>}
-                {step === 3 && <Button type="submit" size="sm" disabled={loading}>{loading ? <><Loader2 className="w-4 h-4 animate-spin mr-2" />Saving</> : 'Create Account'}</Button>}
+              <div className="space-y-2">
+                <Label htmlFor="email" className="text-emerald-100 text-xs uppercase tracking-wider">Email</Label>
+                <Input id="email" type="email" value={email} onChange={(e)=>setEmail(e.target.value)} placeholder="you@example.com" required disabled={loading} className="h-10" />
+              </div>
+              <div className="space-y-2 relative">
+                <Label htmlFor="password" className="text-emerald-100 text-xs uppercase tracking-wider">Password</Label>
+                <Input id="password" type={showPassword? 'text':'password'} value={password} onChange={(e)=>setPassword(e.target.value)} placeholder="••••••" required className="h-10 pr-9" />
+                <button type="button" onClick={()=>setShowPassword(s=>!s)} className="absolute right-2 top-[30px] text-gray-300 hover:text-white" aria-label={showPassword? 'Hide password':'Show password'}>{showPassword? <EyeOff className="w-4 h-4"/>:<Eye className="w-4 h-4"/>}</button>
+              </div>
+              <div className="pt-2">
+                <Button type="submit" size="sm" disabled={loading} className="w-full">
+                  {loading ? <><Loader2 className="w-4 h-4 animate-spin mr-2" />Creating Account</> : 'Create Account'}
+                </Button>
               </div>
             </form>
 
-            {/* Google signup option removed as requested */}
+            {/* Google signup removed */}
           </div>
         </div>
       </div>
