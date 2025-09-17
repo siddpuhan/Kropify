@@ -76,7 +76,7 @@
 
 @theme inline {
   /* Setting Raleway as the default sans font */
-  --font-sans: var(--font-raleway);
+  --font-sans: var(--font-inter), var(--font-raleway);
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -154,11 +154,17 @@
 }
 
 /* Fluid Typography Utilities */
-.h1-fluid { font-size: clamp(2.25rem, 5vw + 0.5rem, 3.75rem); line-height: 1.05; font-weight: 700; }
-.h2-fluid { font-size: clamp(1.75rem, 3.2vw + 0.5rem, 3rem); line-height: 1.12; font-weight: 600; }
-.h3-fluid { font-size: clamp(1.35rem, 2.2vw + 0.4rem, 2.125rem); line-height: 1.18; font-weight: 600; }
+.h1-fluid { font-size: clamp(2.375rem, 4.6vw + 0.5rem, 3.75rem); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; font-family: var(--font-sora), var(--font-inter), var(--font-raleway); }
+.h2-fluid { font-size: clamp(1.85rem, 3vw + 0.5rem, 3rem); line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; font-family: var(--font-sora), var(--font-inter), var(--font-raleway); }
+.h3-fluid { font-size: clamp(1.45rem, 2vw + 0.4rem, 2.125rem); line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; font-family: var(--font-inter), var(--font-raleway); }
 .lead-fluid { font-size: clamp(1rem, 1.1vw + 0.65rem, 1.375rem); line-height: 1.5; }
 .para-narrow { max-width: 60ch; }
+
+/* Dashboard typography helpers */
+.dash-title { color: rgb(4 47 46); font-family: var(--font-sora), var(--font-inter); letter-spacing: -0.02em; }
+.dash-kpi { font-variation-settings: "wght" 700; font-family: var(--font-inter); letter-spacing: -0.01em; }
+.dash-label { font-size: 0.8125rem; color: rgb(6 95 70 / 0.8); font-family: var(--font-inter); }
+.dash-small { font-size: 0.75rem; color: rgb(6 95 70 / 0.7); font-family: var(--font-inter); }
 
 @media (max-width: 380px) {
   .tight-xs { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }

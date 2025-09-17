@@ -1,6 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Raleway } from "next/font/google"
+import { Raleway, Inter, Sora } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 import { AuthProvider } from "@/lib/auth/AuthContext"
@@ -10,6 +10,20 @@ import "./globals.css"
 const raleway = Raleway({
   subsets: ["latin"],
   variable: "--font-raleway",
+  weight: ["300", "400", "500", "600", "700"],
+})
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+  weight: ["300", "400", "500", "600", "700"],
+})
+
+const sora = Sora({
+  subsets: ["latin"],
+  variable: "--font-sora",
+  display: "swap",
   weight: ["300", "400", "500", "600", "700"],
 })
 
@@ -26,7 +40,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`font-sans ${raleway.variable} antialiased`}>
+  <body className={`font-sans ${raleway.variable} ${inter.variable} ${sora.variable} antialiased`}>
         <AuthProvider>
           <SiteHeader />
           <Suspense fallback={null}>{children}</Suspense>

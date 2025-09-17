@@ -15,7 +15,7 @@ import {
   Bar,
   Legend,
 } from "recharts"
-import { CloudRain, Droplets, Leaf, ThermometerSun, AlertTriangle, Sprout, Home } from "lucide-react"
+import { Cloud, CloudRain, CloudSun, Droplets, Leaf, ThermometerSun, AlertTriangle, Sprout, Sunrise, Sunset, Wind, Home } from "lucide-react"
 import Link from "next/link"
 import { useAuth } from "@/lib/auth/AuthContext"
 import { UserProfileButton } from "@/components/UserProfileButton"
@@ -75,7 +75,7 @@ export default function DashboardPage() {
         <div className="mb-6">
           {/* Heading row */}
           <div className="flex items-center justify-between gap-4 flex-wrap">
-            <h1 className="text-5xl font-bold tracking-tight text-emerald-5000">Dashboard</h1>
+            <h1 className="text-5xl font-bold tracking-tight dash-title">Dashboard</h1>
             {!loading && user && (
               <div className="flex items-center gap-3 relative z-10">
                 <Link
@@ -119,7 +119,7 @@ export default function DashboardPage() {
           {/* Yield prediction */}
           <Card className="col-span-1 md:col-span-2 rounded-3xl border border-black/5 shadow-md" style={{ backgroundColor: "#ffffffcc" }}>
             <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle className="text-lg font-semibold text-emerald-900 flex items-center gap-2">
+              <CardTitle className="text-lg font-semibold dash-title flex items-center gap-2">
                 <Sprout className="h-5 w-5 text-[#0c5649]" /> Crop Yield Prediction
               </CardTitle>
               <div className="text-sm text-emerald-700">Predicted Yield</div>
@@ -127,8 +127,8 @@ export default function DashboardPage() {
             <CardContent>
               <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <div>
-                  <div className="text-3xl font-bold text-emerald-950">{displayYield} 🌾</div>
-                  <p className="text-sm text-emerald-800/80">Based on crop, soil and weather signals</p>
+                  <div className="text-3xl dash-kpi text-emerald-950">{displayYield} 🌾</div>
+                  <p className="dash-small">Based on crop, soil and weather signals</p>
                 </div>
               </div>
               <div className="mt-4 h-64 w-full">
@@ -150,71 +150,92 @@ export default function DashboardPage() {
           {/* Soil health */}
           <Card className="rounded-3xl border border-black/5 shadow-md" style={{ backgroundColor: "#ffffffcc" }}>
             <CardHeader>
-              <CardTitle className="text-lg font-semibold text-emerald-900">Soil Health Overview</CardTitle>
+              <CardTitle className="text-lg font-semibold dash-title">Soil Health Overview</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-3 gap-3">
                 <div className="rounded-2xl border p-3 text-center shadow-sm" style={{ borderColor: "#16a34a33" }}>
-                  <div className="text-xs text-emerald-700">Soil pH</div>
-                  <div className="mt-1 text-xl font-semibold text-emerald-900">6.5</div>
+                  <div className="dash-label">Soil pH</div>
+                  <div className="mt-1 text-xl dash-kpi text-emerald-900">6.5</div>
                   <div className="mt-1 text-xs font-medium text-green-700">Balanced ✅</div>
                 </div>
                 <div className="rounded-2xl border p-3 text-center shadow-sm" style={{ borderColor: "#f59e0b33" }}>
-                  <div className="text-xs text-emerald-700">Nitrogen</div>
-                  <div className="mt-1 text-xl font-semibold text-emerald-900">Low</div>
+                  <div className="dash-label">Nitrogen</div>
+                  <div className="mt-1 text-xl dash-kpi text-emerald-900">Low</div>
                   <div className="mt-1 text-xs font-medium text-yellow-700">Add Urea ⚠️</div>
                 </div>
                 <div className="rounded-2xl border p-3 text-center shadow-sm" style={{ borderColor: "#22c55e33" }}>
-                  <div className="text-xs text-emerald-700">Potassium</div>
-                  <div className="mt-1 text-xl font-semibold text-emerald-900">Medium</div>
+                  <div className="dash-label">Potassium</div>
+                  <div className="mt-1 text-xl dash-kpi text-emerald-900">Medium</div>
                   <div className="mt-1 text-xs font-medium text-green-700">OK</div>
                 </div>
               </div>
             </CardContent>
           </Card>
 
-          {/* Weather insights */}
-          <Card className="rounded-3xl border border-black/5 shadow-md" style={{ backgroundColor: "#ffffffcc" }}>
-            <CardHeader>
-              <CardTitle className="text-lg font-semibold text-emerald-900">Weather Insights</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="flex items-center gap-4">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0c5649] text-white shadow">
-                  <ThermometerSun className="h-6 w-6" />
-                </div>
+          {/* Weather Widget - Medium rectangle */}
+          <div
+            className="rounded-2xl p-5 md:p-6 shadow-xl ring-1 ring-white/20"
+            style={{
+              background: "linear-gradient(180deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.3) 100%)",
+              backdropFilter: "saturate(160%) blur(10px)",
+              WebkitBackdropFilter: "saturate(160%) blur(10px)",
+            }}
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <CloudSun className="w-8 h-8 text-emerald-900/80" />
                 <div>
-                  <div className="text-xl font-semibold text-emerald-900">Today: 32°C, 10mm Rain 🌤️</div>
-                  <div className="text-sm text-emerald-800/80">Feels like 34°C • Humidity 62%</div>
+                  <div className="text-3xl font-semibold tracking-tight text-emerald-950">10°</div>
+                  <div className="text-xs text-emerald-900/70">Cloudy • Kyiv, Ukraine</div>
                 </div>
               </div>
-              <div className="mt-4 grid grid-cols-3 gap-3 text-center">
-                {[
-                  { day: "Tomorrow", rain: 70 },
-                  { day: "+2 days", rain: 85 },
-                  { day: "+3 days", rain: 40 },
-                ].map((d) => (
-                  <div key={d.day} className="rounded-2xl bg-white p-3 shadow-sm">
-                    <div className="text-xs text-emerald-700">{d.day}</div>
-                    <div className="mt-1 flex items-center justify-center gap-1 text-emerald-900">
-                      <CloudRain className="h-4 w-4 text-[#0c5649]" />
-                      <span className="text-lg font-semibold">{d.rain}%</span>
-                    </div>
-                    <div className="text-xs text-emerald-800/70">Rain chances</div>
-                  </div>
-                ))}
+              <div className="text-[11px] text-emerald-900/70">Tue 11:56</div>
+            </div>
+
+            <div className="mt-3 grid grid-cols-3 gap-2 text-sm">
+              <div className="flex items-center gap-2 rounded-full px-3 py-1 bg-white/35 ring-1 ring-white/30">
+                <CloudRain className="w-4 h-4 text-emerald-900/80" />
+                <span className="text-emerald-900/90">Rain 90%</span>
               </div>
-              <div className="mt-4 flex items-center gap-2 rounded-2xl bg-yellow-50 p-3 text-yellow-900 ring-1 ring-yellow-200">
-                <AlertTriangle className="h-4 w-4" />
-                <span>Heavy rain expected in 2 days. Plan irrigation and fertilizer accordingly.</span>
+              <div className="flex items-center gap-2 rounded-full px-3 py-1 bg-white/35 ring-1 ring-white/30">
+                <Droplets className="w-4 h-4 text-emerald-900/80" />
+                <span className="text-emerald-900/90">Humidity 73%</span>
               </div>
-            </CardContent>
-          </Card>
+              <div className="flex items-center gap-2 rounded-full px-3 py-1 bg-white/35 ring-1 ring-white/30">
+                <Wind className="w-4 h-4 text-emerald-900/80" />
+                <span className="text-emerald-900/90">Wind 10 km/h</span>
+              </div>
+            </div>
+
+            <div className="mt-3 flex items-center justify-between text-xs text-emerald-900/70">
+              <div className="flex items-center gap-1"><Sunrise className="w-3.5 h-3.5" /> 4:53 am</div>
+              <div>15 h 32 m</div>
+              <div className="flex items-center gap-1">8:13 pm <Sunset className="w-3.5 h-3.5" /></div>
+            </div>
+
+            {/* Slim mini-forecast (adds height without getting tall) */}
+            <div className="mt-4 grid grid-cols-4 gap-2">
+              {[
+                { label: "Today", icon: CloudSun, hi: "10°", lo: "1°" },
+                { label: "Wed", icon: Cloud, hi: "11°", lo: "1°" },
+                { label: "Thu", icon: Cloud, hi: "10°", lo: "1°" },
+                { label: "Fri", icon: CloudSun, hi: "12°", lo: "2°" },
+              ].map(({ label, icon: Icon, hi, lo }) => (
+                <div key={label} className="rounded-xl px-3 py-3 text-center ring-1 ring-white/30 bg-white/35">
+                  <div className="text-[11px] text-emerald-900/80 mb-1">{label}</div>
+                  <Icon className="w-5 h-5 mx-auto text-emerald-900/80" />
+                  <div className="mt-1 text-xs text-emerald-900">{hi}</div>
+                  <div className="text-[10px] text-emerald-900/60">{lo}</div>
+                </div>
+              ))}
+            </div>
+          </div>
 
           {/* Smart Recommendations */}
           <Card className="rounded-3xl border border-black/5 shadow-md" style={{ backgroundColor: "#ffffffcc" }}>
             <CardHeader>
-              <CardTitle className="text-lg font-semibold text-emerald-900">Smart Recommendations</CardTitle>
+              <CardTitle className="text-lg font-semibold dash-title">Smart Recommendations</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               <div className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-sm">
@@ -244,7 +265,7 @@ export default function DashboardPage() {
           {/* Regional Comparison */}
           <Card className="col-span-1 md:col-span-2 rounded-3xl border border-black/5 shadow-md" style={{ backgroundColor: "#ffffffcc" }}>
             <CardHeader>
-              <CardTitle className="text-lg font-semibold text-emerald-900">Regional Comparison</CardTitle>
+              <CardTitle className="text-lg font-semibold dash-title">Regional Comparison</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="h-64 w-full">
