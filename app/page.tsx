@@ -415,47 +415,15 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Navigation Grid - Responsive Layout */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 lg:gap-8 mb-8 lg:mb-12">
-            {/* Solutions */}
-            <div className="space-y-3 lg:space-y-4">
-              <h3 className="text-base lg:text-lg font-semibold text-white">Solutions</h3>
-              <ul className="space-y-2 text-gray-300 text-sm">
-                <li>
-                  <a href="#" className="hover:text-white transition-colors">
-                    Crop Monitoring
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-white transition-colors">
-                    Yield Prediction
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-white transition-colors">
-                    Weather Analytics
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-white transition-colors">
-                    Soil Health
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-white transition-colors">
-                    Farm Management
-                  </a>
-                </li>
-              </ul>
-            </div>
-
+          {/* Navigation Grid - Streamlined Layout */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mb-8 lg:mb-12">
             {/* Platform */}
             <div className="space-y-3 lg:space-y-4">
               <h3 className="text-base lg:text-lg font-semibold text-white">Platform</h3>
               <ul className="space-y-2 text-gray-300 text-sm">
                 <li>
-                  <a href="#" className="hover:text-white transition-colors">
-                    Web Dashboard
+                  <a href="/dashboard" className="hover:text-white transition-colors">
+                    Dashboard
                   </a>
                 </li>
                 <li>
@@ -471,10 +439,37 @@ export default function HomePage() {
               </ul>
             </div>
 
+            {/* Company */}
+            <div className="space-y-3 lg:space-y-4">
+              <h3 className="text-base lg:text-lg font-semibold text-white">Company</h3>
+              <ul className="space-y-2 text-gray-300 text-sm">
+                <li>
+                  <a href="/about" className="hover:text-white transition-colors">
+                    About Us
+                  </a>
+                </li>
+                <li>
+                  <a href="/contact" className="hover:text-white transition-colors">
+                    Contact Us
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-white transition-colors">
+                    Careers
+                  </a>
+                </li>
+              </ul>
+            </div>
+
             {/* Resources */}
             <div className="space-y-3 lg:space-y-4">
               <h3 className="text-base lg:text-lg font-semibold text-white">Resources</h3>
               <ul className="space-y-2 text-gray-300 text-sm">
+                <li>
+                  <a href="#" className="hover:text-white transition-colors">
+                    Help Center
+                  </a>
+                </li>
                 <li>
                   <a href="#" className="hover:text-white transition-colors">
                     Documentation
@@ -482,44 +477,7 @@ export default function HomePage() {
                 </li>
                 <li>
                   <a href="#" className="hover:text-white transition-colors">
-                    Tutorials
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-white transition-colors">
-                    Case Studies
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-white transition-colors">
                     Blog
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-white transition-colors">
-                    Webinars
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            {/* Company */}
-            <div className="space-y-3 lg:space-y-4">
-              <h3 className="text-base lg:text-lg font-semibold text-white">Company</h3>
-              <ul className="space-y-2 text-gray-300 text-sm">
-                <li>
-                  <a href="#" className="hover:text-white transition-colors">
-                    About Us
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-white transition-colors">
-                    Our Mission
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-white transition-colors">
-                    Careers
                   </a>
                 </li>
               </ul>
@@ -544,52 +502,18 @@ export default function HomePage() {
                     Data Security
                   </a>
                 </li>
-                <li>
-                  <a href="#" className="hover:text-white transition-colors">
-                    Cookie Policy
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            {/* Support */}
-            <div className="space-y-3 lg:space-y-4">
-              <h3 className="text-base lg:text-lg font-semibold text-white">Support</h3>
-              <ul className="space-y-2 text-gray-300 text-sm">
-                <li>
-                  <a href="#" className="hover:text-white transition-colors">
-                    Help Center
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-white transition-colors">
-                    Contact Us
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-white transition-colors">
-                    Live Chat
-                  </a>
-                </li>
               </ul>
             </div>
           </div>
 
           {/* Bottom Legal Text */}
           <div className="border-t border-gray-800 pt-6 lg:pt-8">
-            <div className="space-y-4 text-xs text-gray-400">
+            <div className="text-center space-y-3 text-xs text-gray-400">
               <p>
-                The website is operated by KROPIFY, a company bearing registration number AG123456 and having its
-                registered address at 123 Agriculture Drive, Farm Valley, CA 95123. KROPIFY is regulated by the
-                Agricultural Technology Authority (ATA), license number AT789012 and having its registered address at
-                Suite 100, Tech Plaza, Innovation District, CA 94105.
+                © 2025 KROPIFY. All rights reserved. Modern farming solutions with AI-powered insights.
               </p>
               <p>
-                <strong>Risk Warning:</strong> Agricultural investments and technology solutions involve varying levels
-                of risk. Crop yields and farm performance may be affected by weather conditions, market fluctuations,
-                and other factors beyond our control. Past performance of agricultural technologies does not guarantee
-                future results. Please ensure that you fully understand the risks involved before making any farming
-                decisions. Our risk disclosure can be found in our terms and conditions.
+                <strong>Risk Warning:</strong> Agricultural investments involve risk. Crop yields may be affected by weather, market conditions, and other factors. Past performance does not guarantee future results.
               </p>
             </div>
           </div>

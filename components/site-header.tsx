@@ -29,8 +29,16 @@ export function SiteHeader() {
     pathname.startsWith("/dashboard/")
   if (hideHeader) return null
 
+  // Dynamic background color based on current page
+  const getNavbarBackground = () => {
+    if (pathname === "/") {
+      return "#d2ddc7" // Home page background
+    }
+    return "#f5f5dc" // About, Contact, and other pages background
+  }
+
   return (
-    <header className="relative px-4 lg:px-6 py-4 flex items-center" style={{ backgroundColor: "#d2ddc7" }}>
+    <header className="relative px-4 lg:px-6 py-4 flex items-center transition-colors duration-300" style={{ backgroundColor: getNavbarBackground() }}>
       {/* Logo */}
       <div className="flex items-center gap-2 shrink-0">
         <div
