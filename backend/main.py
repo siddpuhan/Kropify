@@ -91,10 +91,25 @@ async def startup_event():
 def encode_categorical_features(request: PredictionRequest) -> dict:
     """Encode categorical features using the loaded model mappings"""
     
+    # Normalize crop type to match training data format
+    crop_type_mapping = {
+        'rice': 'Rice',
+        'maize': 'Maize',
+        'moong (green gram)': 'Moong(Green Gram)',
+        'urad': 'Urad',
+        'groundnut': 'Groundnut'
+    }
+    
+    normalized_crop = crop_type_mapping.get(request.crop_type.lower(), request.crop_type.title())
+    
     # Use the loaded encodings from the trained model
-    crop_encoded = crop_encodings.get(request.crop_type.title(), 0)  # Default to 0 if not found
+    crop_encoded = crop_encodings.get(normalized_crop, 0)  # Default to 0 if not found
     state_encoded = state_encodings.get(request.state.title(), 0)
     irrigation_encoded = irrigation_encodings.get(request.irrigation_type.title(), 0)
+    
+    logger.info(f"Encoding - Crop: {request.crop_type} -> {normalized_crop} -> {crop_encoded}")
+    logger.info(f"Encoding - State: {request.state} -> {state_encoded}")
+    logger.info(f"Encoding - Irrigation: {request.irrigation_type} -> {irrigation_encoded}")
     
     return {
         'crop_encoded': crop_encoded,
@@ -195,7 +210,7 @@ async def predict_yield(request: PredictionRequest):
             
             # Make prediction
             predicted_yield = float(model.predict(feature_array)[0])
-            confidence_score = 0.869  # Based on your new Gradient Boosting model's test accuracy
+            confidence_score = 0.802  # Based on your improved model's test accuracy (80.2%)
             logger.info(f"Using trained model prediction: {predicted_yield:.2f}")
         
         # Ensure reasonable bounds

@@ -12,21 +12,26 @@ export function ChartBar({ label, value, maxValue, color, unit = '' }: ChartBarP
   const percentage = Math.min((value / maxValue) * 100, 100)
   
   return (
-    <div className="space-y-2">
+    <div className="space-y-3">
       <div className="flex justify-between items-center">
         <span className="text-sm font-medium text-gray-700">{label}</span>
-        <span className="text-sm font-bold" style={{ color }}>
+        <span className="text-sm font-bold px-3 py-1 rounded-full text-white" style={{ backgroundColor: color }}>
           {value.toFixed(1)}{unit}
         </span>
       </div>
-      <div className="w-full bg-gray-200 rounded-full h-3">
+      <div className="w-full bg-gray-200 rounded-full h-4 shadow-inner">
         <div 
-          className="h-3 rounded-full transition-all duration-500 ease-out" 
+          className="h-4 rounded-full transition-all duration-1000 ease-out shadow-sm" 
           style={{ 
             backgroundColor: color,
-            width: `${percentage}%`
+            width: `${percentage}%`,
+            background: `linear-gradient(90deg, ${color} 0%, ${color}cc 100%)`
           }}
         />
+      </div>
+      <div className="flex justify-between text-xs text-gray-500">
+        <span>0{unit}</span>
+        <span>{maxValue.toFixed(1)}{unit}</span>
       </div>
     </div>
   )
@@ -47,23 +52,48 @@ export function ComparisonChart({
   unit, 
   maxValue = Math.max(userValue, regionalValue) * 1.2 
 }: ComparisonChartProps) {
+  const isUserBetter = userValue > regionalValue
+  const difference = Math.abs(userValue - regionalValue)
+  const percentageDiff = ((difference / regionalValue) * 100).toFixed(1)
+  
   return (
-    <div className="space-y-4">
-      <h4 className="font-medium text-gray-800">{label}</h4>
-      <ChartBar
-        label="Your Prediction"
-        value={userValue}
-        maxValue={maxValue}
-        color="#0c5649"
-        unit={unit}
-      />
-      <ChartBar
-        label="Regional Average"
-        value={regionalValue}
-        maxValue={maxValue}
-        color="#6b7280"
-        unit={unit}
-      />
+    <div className="space-y-6">
+      <div className="text-center mb-4">
+        <h4 className="font-semibold text-gray-800 text-lg">{label}</h4>
+        <p className="text-sm text-gray-600 mt-1">
+          Your prediction is{' '}
+          <span className={`font-semibold ${isUserBetter ? 'text-green-600' : 'text-red-600'}`}>
+            {percentageDiff}% {isUserBetter ? 'higher' : 'lower'}
+          </span>{' '}
+          than regional average
+        </p>
+      </div>
+      
+      <div className="space-y-4">
+        <ChartBar
+          label="Your Prediction"
+          value={userValue}
+          maxValue={maxValue}
+          color="#0c5649"
+          unit={unit}
+        />
+        <ChartBar
+          label="Regional Average"
+          value={regionalValue}
+          maxValue={maxValue}
+          color="#94a3b8"
+          unit={unit}
+        />
+      </div>
+      
+      <div className="bg-gray-50 rounded-lg p-4 mt-4">
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-gray-600">Performance vs Region:</span>
+          <span className={`font-semibold ${isUserBetter ? 'text-green-600' : 'text-red-600'}`}>
+            {isUserBetter ? '+' : '-'}{difference.toFixed(1)}{unit}
+          </span>
+        </div>
+      </div>
     </div>
   )
 }

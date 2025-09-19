@@ -1,4 +1,4 @@
-interface FarmerInput {
+export interface FarmerInput {
   cropType: string
   farmSize: string
   sowingDate: string
@@ -9,8 +9,9 @@ interface FarmerInput {
   state: string
 }
 
-interface PredictionResults {
+export interface PredictionResults {
   predictedYield: number
+  confidence: number
   soilData: {
     ph: number
     nitrogen: number
@@ -26,6 +27,29 @@ interface PredictionResults {
   }
   recommendations: string[]
   regionalAverage: number
+  processedAt: string
+}
+
+// Backend API interface for our ML model
+interface BackendPredictionRequest {
+  crop_type: string
+  farm_size: number
+  irrigation_type: string
+  nitrogen: number
+  phosphorus: number
+  potassium: number
+  temperature: number
+  rainfall: number
+  humidity: number
+  ph: number
+  state: string
+}
+
+interface BackendPredictionResponse {
+  predicted_yield: number
+  confidence_score: number
+  model_version: string
+  processed_at: string
 }
 
 interface WeatherApiResponse {
@@ -53,27 +77,41 @@ class PredictionApiService {
       // Validate required fields
       this.validateFarmerData(farmerData)
 
-      // Get weather data
+      // Get enhanced data
       const weatherData = await this.getWeatherData(farmerData.state)
+      const soilData = await this.getSoilData(farmerData)
       
-      // Get soil data
-      const soilData = await this.getSoilData(farmerData.state)
+      // Call our ML backend for prediction
+      const backendRequest: BackendPredictionRequest = {
+        crop_type: farmerData.cropType.toLowerCase(),
+        farm_size: parseFloat(farmerData.farmSize) || 1.0,
+        irrigation_type: farmerData.irrigationType.toLowerCase(),
+        nitrogen: parseFloat(farmerData.nitrogenUsage) || soilData.nitrogen,
+        phosphorus: parseFloat(farmerData.phosphorusUsage) || soilData.phosphorus,
+        potassium: parseFloat(farmerData.potassiumUsage) || soilData.potassium,
+        temperature: weatherData.temperature,
+        rainfall: weatherData.rainfall,
+        humidity: weatherData.humidity,
+        ph: soilData.ph,
+        state: farmerData.state
+      }
+
+      const mlPrediction = await this.getMlPrediction(backendRequest)
       
-      // Get ML prediction
-      const mlPrediction = await this.getMlPrediction(farmerData, weatherData, soilData)
-      
-      // Get regional average
+      // Get regional average for comparison
       const regionalAverage = await this.getRegionalAverage(farmerData.cropType, farmerData.state)
       
       // Generate AI recommendations
-      const recommendations = this.generateRecommendations(farmerData, weatherData, soilData, mlPrediction)
+      const recommendations = this.generateRecommendations(farmerData, weatherData, soilData, mlPrediction.predicted_yield)
 
       return {
-        predictedYield: mlPrediction,
+        predictedYield: mlPrediction.predicted_yield,
+        confidence: mlPrediction.confidence_score,
         soilData,
         weatherData,
         recommendations,
-        regionalAverage
+        regionalAverage,
+        processedAt: mlPrediction.processed_at
       }
     } catch (error) {
       console.error('Prediction API Error:', error)
@@ -115,13 +153,23 @@ class PredictionApiService {
     }
   }
 
-  private async getSoilData(state: string): Promise<SoilApiResponse> {
+  private async getSoilData(farmerData: FarmerInput): Promise<SoilApiResponse> {
     try {
       // In production, replace with actual soil API (ISRIC, SoilGrids, etc.)
       // For state-level data, you could use regional soil databases
       
       // For now, return mock data based on typical soil conditions by state
-      const mockSoilData = this.getMockSoilData(state)
+      const mockSoilData = this.getMockSoilData(farmerData.state)
+      
+      // If farmer provided nutrient values, use those instead
+      if (farmerData.nitrogenUsage || farmerData.phosphorusUsage || farmerData.potassiumUsage) {
+        return {
+          ph: mockSoilData.ph,
+          nitrogen: parseFloat(farmerData.nitrogenUsage) || mockSoilData.nitrogen,
+          phosphorus: parseFloat(farmerData.phosphorusUsage) || mockSoilData.phosphorus,
+          potassium: parseFloat(farmerData.potassiumUsage) || mockSoilData.potassium
+        }
+      }
       
       // Simulate API delay
       await new Promise(resolve => setTimeout(resolve, 300))
@@ -140,59 +188,81 @@ class PredictionApiService {
   }
 
   private async getMlPrediction(
-    farmerData: FarmerInput,
-    weatherData: WeatherApiResponse,
-    soilData: SoilApiResponse
-  ): Promise<number> {
+    request: BackendPredictionRequest
+  ): Promise<BackendPredictionResponse> {
     try {
-      // Try to use the FastAPI backend first
-      if (this.baseUrl && this.baseUrl !== 'http://localhost:8000') {
-        const payload = {
-          crop_type: farmerData.cropType,
-          farm_size: parseFloat(farmerData.farmSize) || 1,
-          irrigation_type: farmerData.irrigationType || 'rainfed',
-          nitrogen: parseFloat(farmerData.nitrogenUsage) || 150,
-          phosphorus: parseFloat(farmerData.phosphorusUsage) || 60,
-          potassium: parseFloat(farmerData.potassiumUsage) || 40,
-          temperature: weatherData.temperature,
-          rainfall: weatherData.rainfall,
-          humidity: weatherData.humidity,
-          ph: soilData.ph,
-          state: farmerData.state
-        }
+      // Call our FastAPI backend for ML prediction
+      const response = await fetch(`${this.baseUrl}/predict`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(request)
+      })
 
-        const response = await fetch(`${this.baseUrl}/predict`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(payload)
-        })
-
-        if (response.ok) {
-          const result = await response.json()
-          return result.predicted_yield
-        } else {
-          console.warn('FastAPI backend unavailable, using fallback prediction')
+      if (!response.ok) {
+        if (response.status === 404) {
+          throw new Error('Backend service not available. Please ensure the ML model server is running.')
         }
+        throw new Error(`Prediction failed: ${response.status} ${response.statusText}`)
       }
 
-      // Fallback to local prediction logic
-      const baseYield = this.getBaseYieldByCrop(farmerData.cropType)
-      const weatherFactor = this.calculateWeatherFactor(weatherData)
-      const soilFactor = this.calculateSoilFactor(soilData)
-      const inputFactor = this.calculateInputFactor(farmerData)
-      
-      const predictedYield = baseYield * weatherFactor * soilFactor * inputFactor
-      
-      // Add some randomness for realistic variation
-      const variation = 1 + (Math.random() - 0.5) * 0.2 // ±10% variation
-      
-      return Math.max(predictedYield * variation, 5) // Minimum 5 quintals/ha
+      const result: BackendPredictionResponse = await response.json()
+      return result
     } catch (error) {
       console.error('ML Prediction Error:', error)
-      throw new Error('Failed to get ML prediction')
+      
+      // If backend is not available, provide a fallback prediction
+      if (error instanceof TypeError && error.message.includes('fetch')) {
+        console.warn('Backend not available, using fallback prediction')
+        return {
+          predicted_yield: this.getFallbackPrediction(request),
+          confidence_score: 0.65, // Lower confidence for fallback
+          model_version: 'fallback-1.0.0',
+          processed_at: new Date().toISOString()
+        }
+      }
+      
+      throw error
     }
+  }
+
+  private getFallbackPrediction(request: BackendPredictionRequest): number {
+    // Simple fallback prediction logic based on crop and conditions
+    const baseYields: Record<string, number> = {
+      'rice': 38.5,
+      'maize': 45.2,
+      'moong(green gram)': 8.5,
+      'moong (green gram)': 8.5,
+      'groundnut': 15.3,
+      'urad': 7.8,
+      'default': 25.0
+    }
+
+    const baseYield = baseYields[request.crop_type.toLowerCase()] || baseYields['default']
+    
+    // Apply basic factors
+    let adjustedYield = baseYield
+    
+    // Irrigation factor
+    if (request.irrigation_type === 'drip') adjustedYield *= 1.15
+    else if (request.irrigation_type === 'sprinkler') adjustedYield *= 1.1
+    else if (request.irrigation_type === 'canal') adjustedYield *= 1.05
+    
+    // Temperature factor (optimal range 20-30°C)
+    if (request.temperature >= 20 && request.temperature <= 30) adjustedYield *= 1.1
+    else if (request.temperature < 15 || request.temperature > 35) adjustedYield *= 0.9
+    
+    // Rainfall factor (optimal range 600-1200mm)
+    if (request.rainfall >= 600 && request.rainfall <= 1200) adjustedYield *= 1.1
+    else if (request.rainfall < 400 || request.rainfall > 1500) adjustedYield *= 0.85
+    
+    // Nutrient factor (basic logic)
+    const avgNutrient = (request.nitrogen + request.phosphorus + request.potassium) / 3
+    if (avgNutrient > 150) adjustedYield *= 1.05
+    else if (avgNutrient < 100) adjustedYield *= 0.95
+    
+    return Math.max(adjustedYield, 5) // Minimum 5 quintals/ha
   }
 
   private async getRegionalAverage(cropType: string, state: string): Promise<number> {
@@ -420,4 +490,3 @@ class PredictionApiService {
 }
 
 export const predictionApiService = new PredictionApiService()
-export type { FarmerInput, PredictionResults }

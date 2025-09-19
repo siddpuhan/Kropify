@@ -29,11 +29,11 @@ def train_and_save_model():
     target_crops = ['Rice', 'Maize', 'Moong(Green Gram)', 'Urad', 'Groundnut']
     target_states = ['Karnataka', 'Andhra Pradesh', 'West Bengal', 'Chhattisgarh', 'Bihar']
     
-    # Clean crop names to match your dataset
+    # Clean crop names to match your dataset exactly
     crop_mapping = {
         'Rice': 'Rice',
         'Maize': 'Maize', 
-        'Moong(Green Gram)': 'Moong',
+        'Moong (Green Gram)': 'Moong(Green Gram)',  # Note the space difference
         'Urad': 'Urad',
         'Groundnut': 'Groundnut'
     }
@@ -44,7 +44,7 @@ def train_and_save_model():
     
     # Filter data for target crops and states
     filtered_df = df[
-        (df['Crop'].isin(['Rice', 'Maize', 'Moong', 'Urad', 'Groundnut'])) &
+        (df['Crop'].isin(['Rice', 'Maize', 'Moong(Green Gram)', 'Urad', 'Groundnut'])) &
         (df['State'].isin(target_states))
     ].copy()
     
@@ -69,16 +69,30 @@ def train_and_save_model():
     le_irrigation = LabelEncoder()
     filtered_df['irrigation_encoded'] = le_irrigation.fit_transform(filtered_df['irrigation_type'])
     
-    # Create synthetic soil data (pH, NPK) based on typical values
+    # Create synthetic soil and weather data based on realistic ranges
     np.random.seed(42)
-    filtered_df['pH'] = np.random.normal(6.5, 0.8, len(filtered_df))
-    filtered_df['Nitrogen'] = np.random.normal(200, 50, len(filtered_df))
-    filtered_df['Phosphorus'] = np.random.normal(30, 10, len(filtered_df))
-    filtered_df['Potassium'] = np.random.normal(180, 30, len(filtered_df))
     
-    # Create synthetic temperature and humidity based on rainfall
-    filtered_df['Temperature'] = 25 + (filtered_df['Annual_Rainfall'] / 100) + np.random.normal(0, 3, len(filtered_df))
-    filtered_df['Humidity'] = 60 + (filtered_df['Annual_Rainfall'] / 50) + np.random.normal(0, 10, len(filtered_df))
+    # pH values: slightly acidic to neutral for crop growth
+    filtered_df['pH'] = np.random.normal(6.5, 0.8, len(filtered_df))
+    filtered_df['pH'] = np.clip(filtered_df['pH'], 5.5, 8.0)  # Realistic pH range
+    
+    # NPK values based on common fertilizer application rates (kg/hectare)
+    filtered_df['Nitrogen'] = np.random.normal(150, 40, len(filtered_df))
+    filtered_df['Phosphorus'] = np.random.normal(60, 20, len(filtered_df))
+    filtered_df['Potassium'] = np.random.normal(40, 15, len(filtered_df))
+    
+    # Ensure positive values
+    filtered_df['Nitrogen'] = np.clip(filtered_df['Nitrogen'], 50, 300)
+    filtered_df['Phosphorus'] = np.clip(filtered_df['Phosphorus'], 20, 120)
+    filtered_df['Potassium'] = np.clip(filtered_df['Potassium'], 15, 80)
+    
+    # Temperature: base + rainfall correlation + random variation
+    filtered_df['Temperature'] = 25 + (filtered_df['Annual_Rainfall'] / 150) + np.random.normal(0, 2, len(filtered_df))
+    filtered_df['Temperature'] = np.clip(filtered_df['Temperature'], 20, 35)  # Realistic temp range
+    
+    # Humidity: correlated with rainfall
+    filtered_df['Humidity'] = 50 + (filtered_df['Annual_Rainfall'] / 30) + np.random.normal(0, 8, len(filtered_df))
+    filtered_df['Humidity'] = np.clip(filtered_df['Humidity'], 40, 90)  # Realistic humidity range
     
     # Define features that match your backend
     feature_columns = [
@@ -106,12 +120,14 @@ def train_and_save_model():
     # Split the data
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
     
-    # Train the Gradient Boosting model
+    # Train the Gradient Boosting model (improved parameters)
     model = GradientBoostingRegressor(
-        n_estimators=100, 
+        n_estimators=200, 
         random_state=42, 
-        max_depth=6,
-        learning_rate=0.1
+        max_depth=8,
+        learning_rate=0.05,
+        subsample=0.8,
+        max_features='sqrt'
     )
     model.fit(X_train, y_train)
     
