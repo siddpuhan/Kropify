@@ -54,3 +54,5 @@ INFO:__main__:Encoding - Irrigation: drip -> 2
 INFO:__main__:Using trained model prediction: 0.50
 INFO:     127.0.0.1:59191 - "POST /predict HTTP/1.1" 200 OK
 INFO:     127.0.0.1:59468 - "OPTIONS /predict HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:60373 - "OPTIONS /predict HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:60390 - "OPTIONS /predict HTTP/1.1" 400 Bad Request
