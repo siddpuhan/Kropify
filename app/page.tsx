@@ -168,17 +168,19 @@ export default function HomePage() {
                   {/* Image Counter removed as requested */}
                 </div>
 
-                {/* Get Started Button - Below plant image */}
+                {/* Get Started Button - Below plant image - Only show when not logged in */}
                 <div className="relative w-full" style={{ height: '56px' }}>
-                  <Link href="/login">
-                    <Button
-                      className="absolute left-0 sm:left-20 text-black font-semibold flex items-center gap-2 border-1 border-black px-8 py-3 w-[170px] h-[50px] bg-[#b5E769] shadow hover:bg-[#f5f5dc] transition-all duration-200"
-                      style={{ bottom: '-20px', borderRadius: '50px' }}
-                    >
-                      Get Started
-                      <ArrowRight className="w-5 h-5" />
-                    </Button>
-                  </Link>
+                  {!loading && !user && (
+                    <Link href="/login">
+                      <Button
+                        className="absolute left-0 sm:left-20 text-black font-semibold flex items-center gap-2 border-1 border-black px-8 py-3 w-[170px] h-[50px] bg-[#b5E769] shadow hover:bg-[#f5f5dc] transition-all duration-200"
+                        style={{ bottom: '-20px', borderRadius: '50px' }}
+                      >
+                        Get Started
+                        <ArrowRight className="w-5 h-5" />
+                      </Button>
+                    </Link>
+                  )}
                 </div>
               </div>
             </div>
@@ -295,7 +297,7 @@ export default function HomePage() {
           <div className="text-center space-y-4 lg:space-y-6 mb-8 lg:mb-12">
             <h2 className="h2-fluid text-black font-normal">Insights at Your Fingertips</h2>
             <p className="text-lg sm:text-xl max-w-3xl mx-auto text-[rgba(12,86,73,1)] px-4">
-              Track soil nutrients, monitor weather, and predict yields with AI-powered insights. Our dashboard turns
+              Track soil nutrients, monitor weather, and predict yields with AI-powered insights. Our platform turns
               complex data into simple, actionable guidance.
             </p>
           </div>
@@ -421,11 +423,6 @@ export default function HomePage() {
             <div className="space-y-3 lg:space-y-4">
               <h3 className="text-base lg:text-lg font-semibold text-white">Platform</h3>
               <ul className="space-y-2 text-gray-300 text-sm">
-                <li>
-                  <a href="/dashboard" className="hover:text-white transition-colors">
-                    Dashboard
-                  </a>
-                </li>
                 <li>
                   <a href="#" className="hover:text-white transition-colors">
                     Mobile App

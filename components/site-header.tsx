@@ -21,12 +21,10 @@ export function SiteHeader() {
   // Avoid SSR/CSR mismatch by rendering nothing until after mount
   if (!mounted) return null
 
-  // Hide header on auth and dashboard routes to avoid duplication; show on landing and static pages
+  // Hide header on auth routes to avoid duplication; show on landing and static pages
   const hideHeader =
     pathname === "/login" ||
-    pathname === "/signup" ||
-    pathname === "/dashboard" ||
-    pathname.startsWith("/dashboard/")
+    pathname === "/signup"
   if (hideHeader) return null
 
   // Dynamic background color based on current page
@@ -34,7 +32,7 @@ export function SiteHeader() {
     if (pathname === "/") {
       return "#d2ddc7" // Home page background
     }
-    return "#f5f5dc" // About, Contact, and other pages background
+    return "#f5f5dc" // About, Contact, Dashboard, and other pages background
   }
 
   return (
@@ -83,11 +81,13 @@ export function SiteHeader() {
               Contact Us
             </Link>
           </li>
-          <li>
-            <Link href="/dashboard" className="hover:text-emerald-200 transition-colors">
-              Dashboard
-            </Link>
-          </li>
+          {!loading && user && (
+            <li>
+              <Link href="/dashboard" className="hover:text-emerald-200 transition-colors">
+                Dashboard
+              </Link>
+            </li>
+          )}
         </ul>
       </nav>
 
@@ -157,11 +157,13 @@ export function SiteHeader() {
                   Contact Us
                 </Link>
               </li>
-              <li>
-                <Link href="/dashboard" className="block py-2 hover:text-emerald-200 transition-colors" onClick={() => setIsMobileMenuOpen(false)}>
-                  Dashboard
-                </Link>
-              </li>
+              {!loading && user && (
+                <li>
+                  <Link href="/dashboard" className="block py-2 hover:text-emerald-200 transition-colors" onClick={() => setIsMobileMenuOpen(false)}>
+                    Dashboard
+                  </Link>
+                </li>
+              )}
               {!loading && user && (
                 <li className="pt-2 flex items-center">
                   <UserProfileButton />

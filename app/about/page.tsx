@@ -283,11 +283,11 @@ export default function AboutPage() {
             </p>
             
             <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-              <Link href="/dashboard" className="group">
+              <Link href="/contact" className="group">
                 <div className="relative overflow-hidden rounded-full">
                   <div className="absolute inset-0 bg-gradient-to-r from-[#b5E769] to-[#a3d65b] transform scale-0 group-hover:scale-100 transition-transform duration-300 rounded-full"></div>
                   <span className="relative px-8 py-4 inline-flex items-center justify-center font-bold text-lg text-black border-2 border-[#b5E769] bg-[#b5E769] hover:bg-transparent hover:text-[#b5E769] transition-all duration-300 rounded-full">
-                    Explore the Dashboard
+                    Get Started Today
                     <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
                   </span>
                 </div>
