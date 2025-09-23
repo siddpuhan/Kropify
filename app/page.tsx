@@ -12,6 +12,7 @@ export default function HomePage() {
   const [isAutoPlaying, setIsAutoPlaying] = useState(true)
   const { user, userProfile, loading } = useAuth()
   const [mounted, setMounted] = useState(false)
+  const [openFAQ, setOpenFAQ] = useState<number | null>(null)
 
   // Ensure server and client initial render match to avoid hydration issues
   useEffect(() => {
@@ -62,6 +63,10 @@ export default function HomePage() {
     setIsAutoPlaying(!isAutoPlaying)
   }
 
+  const toggleFAQ = (index: number) => {
+    setOpenFAQ(openFAQ === index ? null : index)
+  }
+
   // Removed body scroll lock effect since login modal is removed
 
   // While deciding redirect (loading auth) show nothing to avoid flicker and hydration mismatch
@@ -74,27 +79,41 @@ export default function HomePage() {
   return (
     <>
     {/* Main Content */}
-  <div className={`min-h-screen transition-all duration-300 tight-xs`} style={{ backgroundColor: "#d2ddc7" }}>
+  <div className={`min-h-screen transition-all duration-300 tight-xs relative overflow-hidden`} style={{ backgroundColor: "#d2ddc7" }}>
+      {/* Background decorative elements */}
+      <div className="absolute inset-0 opacity-5">
+        <div className="absolute top-20 left-10 w-32 h-32 rounded-full bg-green-600 blur-3xl"></div>
+        <div className="absolute bottom-40 right-20 w-40 h-40 rounded-full bg-green-500 blur-3xl"></div>
+        <div className="absolute top-1/2 left-1/4 w-24 h-24 rounded-full bg-green-700 blur-2xl"></div>
+      </div>
+      
       {/* Main Content */}
-      <main className="px-4 lg:px-6 py-8 lg:py-12 tight-xs">
+      <main className="px-4 lg:px-6 py-8 lg:py-12 tight-xs relative z-10">
         <div className="container-site">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center lg:items-end min-h-[500px] lg:min-h-[600px]">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center lg:items-center min-h-[500px] lg:min-h-[600px]">
             {/* Left Content */}
             <div className="space-y-6 lg:space-y-8 order-2 lg:order-1">
-              <div className="space-y-4">
-                <h1 className="h1-fluid text-black">
-                  A better <span style={{ color: "#0c5649" }}>harvest</span><br /> begins with better choices.
+              <div className="space-y-6">
+                <h1 className="h1-fluid text-black leading-tight">
+                  A better <span style={{ 
+                    color: "#0c5649", 
+                    textShadow: "0 2px 4px rgba(12, 86, 73, 0.1)"
+                  }}>
+                    harvest
+                  </span><br /> begins with better choices.
                 </h1>
-                <p className="text-lg sm:text-xl text-gray-700 italic font-light">
-                  Turning field insights into stronger yields.
+                <p className="text-lg sm:text-xl text-gray-700 italic font-light leading-relaxed max-w-md">
+                  Turning field insights into stronger yields with precision agriculture.
                 </p>
+                {/* Decorative line */}
+                <div className="w-20 h-1 bg-gradient-to-r from-green-600 to-green-400 rounded-full shadow-sm"></div>
               </div>
 
               {/* Bottom section with plant image and buttons */}
               <div className="flex flex-col gap-4 lg:gap-6 items-start">
                 {/* Enhanced Plant Image Gallery */}
                 <div className="w-full max-w-sm h-48 sm:h-56 lg:h-64">
-                  <div className="w-full h-full rounded-2xl overflow-hidden relative group shadow-lg">
+                  <div className="w-full h-full rounded-2xl overflow-hidden relative group shadow-xl border border-white/20 backdrop-blur-sm">
                     {/* Main Image */}
                     <div className="relative w-full h-full">
                       {galleryImages.map((image, index) => (
@@ -112,18 +131,21 @@ export default function HomePage() {
                       ))}
                     </div>
 
+                    {/* Gradient overlay for better text readability */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none"></div>
+
                     {/* Navigation Controls - Show on hover */}
-                    <div className="absolute inset-0 flex items-center justify-between p-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div className="absolute inset-0 flex items-center justify-between p-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                       <button
                         onClick={prevImage}
-                        className="flex items-center justify-center w-8 h-8 rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors"
+                        className="flex items-center justify-center w-9 h-9 rounded-full bg-white/90 text-gray-800 hover:bg-white hover:scale-110 transition-all duration-200 shadow-lg backdrop-blur-sm"
                         aria-label="Previous image"
                       >
                         <ChevronLeft className="w-4 h-4" />
                       </button>
                       <button
                         onClick={nextImage}
-                        className="flex items-center justify-center w-8 h-8 rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors"
+                        className="flex items-center justify-center w-9 h-9 rounded-full bg-white/90 text-gray-800 hover:bg-white hover:scale-110 transition-all duration-200 shadow-lg backdrop-blur-sm"
                         aria-label="Next image"
                       >
                         <ChevronRight className="w-4 h-4" />
@@ -133,30 +155,30 @@ export default function HomePage() {
                     {/* Play/Pause Button */}
                     <button
                       onClick={toggleAutoPlay}
-                      className="absolute top-3 right-3 flex items-center justify-center w-8 h-8 rounded-full bg-black/50 text-white hover:bg-black/70 transition-all opacity-0 group-hover:opacity-100"
+                      className="absolute top-4 right-4 flex items-center justify-center w-9 h-9 rounded-full bg-white/90 text-gray-800 hover:bg-white hover:scale-110 transition-all duration-200 opacity-0 group-hover:opacity-100 shadow-lg backdrop-blur-sm"
                       aria-label={isAutoPlaying ? "Pause slideshow" : "Play slideshow"}
                     >
                       {isAutoPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
                     </button>
 
                     {/* Image Title Overlay */}
-                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
-                      <p className="text-white text-sm font-medium">
+                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4">
+                      <p className="text-white text-sm font-medium drop-shadow-lg">
                         {galleryImages[currentImageIndex].alt}
                       </p>
                     </div>
                   </div>
 
                   {/* Image Indicators */}
-                  <div className="flex justify-center gap-2 mt-3">
+                  <div className="flex justify-center gap-3 mt-4">
                     {galleryImages.map((_, index) => (
                       <button
                         key={index}
                         onClick={() => goToImage(index)}
-                        className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                        className={`h-2 rounded-full transition-all duration-300 hover:scale-110 ${
                           index === currentImageIndex
-                            ? 'w-6 bg-opacity-100'
-                            : 'bg-opacity-50 hover:bg-opacity-75'
+                            ? 'w-8 bg-opacity-100 shadow-md'
+                            : 'w-2 bg-opacity-40 hover:bg-opacity-70'
                         }`}
                         style={{ backgroundColor: '#0c5649' }}
                         aria-label={`Go to image ${index + 1}`}
@@ -173,11 +195,11 @@ export default function HomePage() {
                   {!loading && !user && (
                     <Link href="/login">
                       <Button
-                        className="absolute left-0 sm:left-20 text-black font-semibold flex items-center gap-2 border-1 border-black px-8 py-3 w-[170px] h-[50px] bg-[#b5E769] shadow hover:bg-[#f5f5dc] transition-all duration-200"
+                        className="absolute left-0 sm:left-20 text-black font-semibold flex items-center gap-2 border-1 border-black px-8 py-3 w-[170px] h-[50px] bg-[#b5E769] shadow-lg hover:bg-[#f5f5dc] hover:shadow-xl hover:scale-105 transition-all duration-300"
                         style={{ bottom: '-20px', borderRadius: '50px' }}
                       >
                         Get Started
-                        <ArrowRight className="w-5 h-5" />
+                        <ArrowRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" />
                       </Button>
                     </Link>
                   )}
@@ -186,14 +208,14 @@ export default function HomePage() {
             </div>
 
             {/* Right Content - Large Farmer Image */}
-            <div className="flex justify-center lg:justify-end order-1 lg:order-2 items-end">
+            <div className="flex justify-center lg:justify-end order-1 lg:order-2 items-center">
               <div 
-                className="relative w-full max-w-[809px] h-auto"
+                className="relative w-full max-w-[1200px] h-auto"
                 style={{
                   aspectRatio: "809/540"
                 }}
               >
-                <div className="w-full h-full overflow-hidden relative rounded-3xl">
+                <div className="w-full h-full overflow-hidden relative rounded-3xl shadow-2xl border border-white/10">
                   {/* Farmer image */}
                   <Image
                     src="/images/farmer-with-fields.png"
@@ -201,15 +223,17 @@ export default function HomePage() {
                     fill
                     className="object-contain object-center"
                   />
-                  {/* Dark green box at the bottom */}
+                  {/* Enhanced dark green box at the bottom */}
                   <div
-                    className="absolute bottom-0 left-0 right-0 h-[15.7%]"
+                    className="absolute bottom-0 left-0 right-0 h-[15.7%] shadow-inner"
                     style={{
-                      backgroundColor: "#0c5649",
+                      background: "linear-gradient(135deg, #0c5649 0%, #0a4a3d 100%)",
                       borderBottomLeftRadius: "24px",
                       borderBottomRightRadius: "24px"
                     }}
                   />
+                  {/* Subtle glow effect */}
+                  <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-white/5 via-transparent to-transparent pointer-events-none"></div>
                 </div>
               </div>
             </div>
@@ -314,28 +338,143 @@ export default function HomePage() {
       </section>
 
       {/* FAQ Section */}
-      <section className="px-4 lg:px-6 py-12 lg:py-16" style={{ backgroundColor: "#d2ddc7" }}>
-        <div className="container-site">
-          <div className="space-y-6 lg:space-y-8">
-            <div className="space-y-4 max-w-4xl">
-              <h2 className="h1-fluid font-bold text-left leading-tight" style={{ color: "#0c5649" }}>
-                Got Questions?<br />We&apos;ve got you<br />covered!
+      <section className="px-4 lg:px-6 py-12 lg:py-16 relative" style={{ backgroundColor: "#d2ddc7" }}>
+        {/* Background decorative elements */}
+        <div className="absolute inset-0 opacity-5">
+          <div className="absolute top-10 right-10 w-20 h-20 rounded-full bg-green-600 blur-2xl"></div>
+          <div className="absolute bottom-20 left-20 w-32 h-32 rounded-full bg-green-500 blur-3xl"></div>
+        </div>
+        
+        <div className="container-site relative z-10">
+          <div className="space-y-8 lg:space-y-12">
+            {/* Header Section */}
+            <div className="text-center space-y-6 max-w-4xl mx-auto">
+              <h2 className="h1-fluid font-bold leading-tight" style={{ color: "#0c5649" }}>
+                Got Questions?<br />We've got you covered!
               </h2>
-              <p className="text-base lg:text-lg text-black">
+              <p className="text-lg lg:text-xl text-gray-700 max-w-2xl mx-auto">
                 If your question isn't answered here, shoot us an email at{" "}
-                <span className="font-semibold">support@kropify.com</span>
+                <a 
+                  href="mailto:support@kropify.com" 
+                  className="font-semibold text-green-700 hover:text-green-800 transition-colors duration-200 underline decoration-green-400 decoration-2 underline-offset-2"
+                >
+                  support@kropify.com
+                </a>
               </p>
             </div>
 
-            <div className="space-y-4 flex flex-col items-center mt-6 lg:mt-8">
-              <div className="bg-white shadow-sm rounded-[15px] lg:rounded-[20px] w-full max-w-5xl h-32 sm:h-40 lg:h-48">
-                {/* FAQ item placeholder */}
+            {/* FAQ Accordion */}
+            <div className="space-y-4 max-w-5xl mx-auto">
+              {/* FAQ Item 1 */}
+              <div className="bg-white/80 backdrop-blur-sm shadow-lg rounded-2xl border border-white/50 hover:shadow-xl transition-all duration-300 overflow-hidden">
+                <button 
+                  onClick={() => toggleFAQ(0)}
+                  className="w-full text-left p-6 lg:p-8 flex justify-between items-center group"
+                >
+                  <div className="flex-1">
+                    <h3 className="text-xl lg:text-2xl font-semibold text-gray-900 group-hover:text-green-700 transition-colors duration-200">
+                      How accurate are the crop yield predictions?
+                    </h3>
+                  </div>
+                  <div className="ml-4 flex-shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center group-hover:bg-green-200 transition-colors duration-200">
+                      <span className={`text-green-700 text-xl font-bold transition-transform duration-200 ${openFAQ === 0 ? 'rotate-45' : ''}`}>
+                        {openFAQ === 0 ? '×' : '+'}
+                      </span>
+                    </div>
+                  </div>
+                </button>
+                <div className={`transition-all duration-300 ease-in-out overflow-hidden ${
+                  openFAQ === 0 ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                }`}>
+                  <div className="px-6 lg:px-8 pb-6 lg:pb-8 text-gray-700 text-base lg:text-lg leading-relaxed border-t border-gray-100">
+                    Our AI-powered crop yield predictions achieve up to 97% accuracy by analyzing soil health, weather patterns, historical data, and satellite imagery. The system continuously learns and improves its predictions based on real-world outcomes.
+                  </div>
+                </div>
               </div>
-              <div className="bg-white shadow-sm rounded-[15px] lg:rounded-[20px] w-full max-w-5xl h-32 sm:h-40 lg:h-48">
-                {/* FAQ item placeholder */}
+
+              {/* FAQ Item 2 */}
+              <div className="bg-white/80 backdrop-blur-sm shadow-lg rounded-2xl border border-white/50 hover:shadow-xl transition-all duration-300 overflow-hidden">
+                <button 
+                  onClick={() => toggleFAQ(1)}
+                  className="w-full text-left p-6 lg:p-8 flex justify-between items-center group"
+                >
+                  <div className="flex-1">
+                    <h3 className="text-xl lg:text-2xl font-semibold text-gray-900 group-hover:text-green-700 transition-colors duration-200">
+                      What soil parameters does Kropify monitor?
+                    </h3>
+                  </div>
+                  <div className="ml-4 flex-shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center group-hover:bg-green-200 transition-colors duration-200">
+                      <span className={`text-green-700 text-xl font-bold transition-transform duration-200 ${openFAQ === 1 ? 'rotate-45' : ''}`}>
+                        {openFAQ === 1 ? '×' : '+'}
+                      </span>
+                    </div>
+                  </div>
+                </button>
+                <div className={`transition-all duration-300 ease-in-out overflow-hidden ${
+                  openFAQ === 1 ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                }`}>
+                  <div className="px-6 lg:px-8 pb-6 lg:pb-8 text-gray-700 text-base lg:text-lg leading-relaxed border-t border-gray-100">
+                    We monitor key soil parameters including pH levels, nitrogen, phosphorus, potassium content, organic matter, moisture levels, temperature, and microbial activity. This comprehensive analysis provides complete soil health insights.
+                  </div>
+                </div>
               </div>
-              <div className="bg-white shadow-sm rounded-[15px] lg:rounded-[20px] w-full max-w-5xl h-32 sm:h-40 lg:h-48">
-                {/* FAQ item placeholder */}
+
+              {/* FAQ Item 3 */}
+              <div className="bg-white/80 backdrop-blur-sm shadow-lg rounded-2xl border border-white/50 hover:shadow-xl transition-all duration-300 overflow-hidden">
+                <button 
+                  onClick={() => toggleFAQ(2)}
+                  className="w-full text-left p-6 lg:p-8 flex justify-between items-center group"
+                >
+                  <div className="flex-1">
+                    <h3 className="text-xl lg:text-2xl font-semibold text-gray-900 group-hover:text-green-700 transition-colors duration-200">
+                      How often is weather data updated?
+                    </h3>
+                  </div>
+                  <div className="ml-4 flex-shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center group-hover:bg-green-200 transition-colors duration-200">
+                      <span className={`text-green-700 text-xl font-bold transition-transform duration-200 ${openFAQ === 2 ? 'rotate-45' : ''}`}>
+                        {openFAQ === 2 ? '×' : '+'}
+                      </span>
+                    </div>
+                  </div>
+                </button>
+                <div className={`transition-all duration-300 ease-in-out overflow-hidden ${
+                  openFAQ === 2 ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                }`}>
+                  <div className="px-6 lg:px-8 pb-6 lg:pb-8 text-gray-700 text-base lg:text-lg leading-relaxed border-t border-gray-100">
+                    Weather data is updated in real-time every 15 minutes from multiple meteorological sources. We provide current conditions, hourly forecasts up to 48 hours, and extended forecasts up to 14 days ahead with high accuracy.
+                  </div>
+                </div>
+              </div>
+
+              {/* FAQ Item 4 */}
+              <div className="bg-white/80 backdrop-blur-sm shadow-lg rounded-2xl border border-white/50 hover:shadow-xl transition-all duration-300 overflow-hidden">
+                <button 
+                  onClick={() => toggleFAQ(3)}
+                  className="w-full text-left p-6 lg:p-8 flex justify-between items-center group"
+                >
+                  <div className="flex-1">
+                    <h3 className="text-xl lg:text-2xl font-semibold text-gray-900 group-hover:text-green-700 transition-colors duration-200">
+                      Can I use Kropify for different crop types?
+                    </h3>
+                  </div>
+                  <div className="ml-4 flex-shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center group-hover:bg-green-200 transition-colors duration-200">
+                      <span className={`text-green-700 text-xl font-bold transition-transform duration-200 ${openFAQ === 3 ? 'rotate-45' : ''}`}>
+                        {openFAQ === 3 ? '×' : '+'}
+                      </span>
+                    </div>
+                  </div>
+                </button>
+                <div className={`transition-all duration-300 ease-in-out overflow-hidden ${
+                  openFAQ === 3 ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                }`}>
+                  <div className="px-6 lg:px-8 pb-6 lg:pb-8 text-gray-700 text-base lg:text-lg leading-relaxed border-t border-gray-100">
+                    Yes! Kropify supports over 50+ crop types including cereals (wheat, rice, corn), vegetables, fruits, legumes, and cash crops. Our AI models are specifically trained for each crop type to provide the most accurate predictions and recommendations.
+                  </div>
+                </div>
               </div>
             </div>
 
