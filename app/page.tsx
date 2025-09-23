@@ -215,7 +215,7 @@ export default function HomePage() {
                   aspectRatio: "809/540"
                 }}
               >
-                <div className="w-full h-full overflow-hidden relative rounded-3xl shadow-2xl border border-white/10">
+                <div className="w-full h-full overflow-hidden relative" style={{ borderRadius: "30px" }}>
                   {/* Farmer image */}
                   <Image
                     src="/images/farmer-with-fields.png"
@@ -225,15 +225,13 @@ export default function HomePage() {
                   />
                   {/* Enhanced dark green box at the bottom */}
                   <div
-                    className="absolute bottom-0 left-0 right-0 h-[15.7%] shadow-inner"
+                    className="absolute bottom-0 left-0 right-0 h-[15.7%]"
                     style={{
                       background: "linear-gradient(135deg, #0c5649 0%, #0a4a3d 100%)",
-                      borderBottomLeftRadius: "24px",
-                      borderBottomRightRadius: "24px"
+                      borderBottomLeftRadius: "30px",
+                      borderBottomRightRadius: "30px"
                     }}
                   />
-                  {/* Subtle glow effect */}
-                  <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-white/5 via-transparent to-transparent pointer-events-none"></div>
                 </div>
               </div>
             </div>
