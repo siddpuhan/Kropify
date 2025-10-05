@@ -240,15 +240,25 @@ export default function HomePage() {
       </main>
 
       {/* Features Section */}
-      <section className="px-4 lg:px-6 py-12 lg:py-16 relative">
+      <section className="px-4 lg:px-6 py-12 lg:py-20 relative overflow-hidden">
         <div className="absolute inset-0">
           <div className="h-1/2" style={{ backgroundColor: "#d2ddc7" }} />
           <div className="h-1/2" style={{ backgroundColor: "#f5f5dc" }} />
         </div>
 
+        {/* Decorative background elements */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-10 left-10 w-40 h-40 rounded-full bg-white blur-3xl"></div>
+          <div className="absolute bottom-20 right-20 w-56 h-56 rounded-full bg-white blur-3xl"></div>
+        </div>
+
         <div className="container-site relative z-10">
-          <div className="rounded-3xl p-6 lg:p-12" style={{ backgroundColor: "#0c5649" }}>
-            <h2 className="h2-fluid mb-8 lg:mb-16 text-left text-[rgba(245,245,220,1)] font-normal">
+          <div className="rounded-[40px] p-8 lg:p-16 shadow-2xl border border-white/10 backdrop-blur-sm" 
+            style={{ 
+              backgroundColor: "#0c5649",
+              background: "linear-gradient(135deg, #0c5649 0%, #0a4a3d 50%, #0c5649 100%)"
+            }}>
+            <h2 className="h2-fluid mb-12 lg:mb-20 text-center text-[rgba(245,245,220,1)] font-bold tracking-tight">
               Empowering Growth
               <br />
               Through Vision & Values
@@ -256,57 +266,75 @@ export default function HomePage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
               {/* Crop-Yield Prediction */}
-              <div className="text-center space-y-4 lg:space-y-6">
+              <div className="group text-center space-y-6 p-6 rounded-2xl transition-all duration-300 hover:bg-white/10 hover:scale-105 cursor-pointer">
                 <div className="flex justify-center">
-                  <svg width="50" height="50" className="lg:w-[60px] lg:h-[60px]" viewBox="0 0 24 24" fill="none">
-                    <rect x="3" y="3" width="4" height="18" fill="white" />
-                    <rect x="10" y="8" width="4" height="13" fill="white" />
-                    <rect x="17" y="5" width="4" height="16" fill="white" />
-                  </svg>
+                  <div className="w-20 h-20 lg:w-24 lg:h-24 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-all duration-300 group-hover:rotate-6">
+                    <svg width="50" height="50" className="lg:w-[60px] lg:h-[60px] group-hover:scale-110 transition-transform duration-300" viewBox="0 0 24 24" fill="none">
+                      <rect x="3" y="3" width="4" height="18" fill="white" />
+                      <rect x="10" y="8" width="4" height="13" fill="white" />
+                      <rect x="17" y="5" width="4" height="16" fill="white" />
+                    </svg>
+                  </div>
                 </div>
-                <h3 className="text-xl lg:text-2xl font-bold text-white">Crop-Yield Prediction</h3>
-                <p className="text-gray-300 text-base lg:text-lg">Understand your soil's nutrients and condition.</p>
+                <h3 className="text-xl lg:text-2xl font-bold text-white group-hover:text-[#b5E769] transition-colors duration-300">
+                  Crop-Yield Prediction
+                </h3>
+                <p className="text-gray-300 text-base lg:text-lg leading-relaxed group-hover:text-white transition-colors duration-300">
+                  Understand your soil's nutrients and condition with AI-powered analysis.
+                </p>
               </div>
 
               {/* Weather Insights */}
-              <div className="text-center space-y-4 lg:space-y-6">
+              <div className="group text-center space-y-6 p-6 rounded-2xl transition-all duration-300 hover:bg-white/10 hover:scale-105 cursor-pointer">
                 <div className="flex justify-center">
-                  <svg width="50" height="50" className="lg:w-[60px] lg:h-[60px]" viewBox="0 0 24 24" fill="none">
-                    <path
-                      d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"
-                      stroke="white"
-                      strokeWidth="2"
-                      fill="none"
-                    />
-                    <path d="m13 16 2 2 2-2" stroke="white" strokeWidth="2" fill="none" />
-                    <path d="M17 18v-6" stroke="white" strokeWidth="2" fill="none" />
-                  </svg>
+                  <div className="w-20 h-20 lg:w-24 lg:h-24 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-all duration-300 group-hover:rotate-6">
+                    <svg width="50" height="50" className="lg:w-[60px] lg:h-[60px] group-hover:scale-110 transition-transform duration-300" viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"
+                        stroke="white"
+                        strokeWidth="2"
+                        fill="none"
+                      />
+                      <path d="m13 16 2 2 2-2" stroke="white" strokeWidth="2" fill="none" />
+                      <path d="M17 18v-6" stroke="white" strokeWidth="2" fill="none" />
+                    </svg>
+                  </div>
                 </div>
-                <h3 className="text-xl lg:text-2xl font-bold text-white">Weather Insights</h3>
-                <p className="text-gray-300 text-base lg:text-lg">Rainfall, temperature, and drought risk predictions.</p>
+                <h3 className="text-xl lg:text-2xl font-bold text-white group-hover:text-[#b5E769] transition-colors duration-300">
+                  Weather Insights
+                </h3>
+                <p className="text-gray-300 text-base lg:text-lg leading-relaxed group-hover:text-white transition-colors duration-300">
+                  Rainfall, temperature, and drought risk predictions in real-time.
+                </p>
               </div>
 
               {/* Soil Health Monitoring */}
-              <div className="text-center space-y-4 lg:space-y-6 md:col-span-2 lg:col-span-1">
+              <div className="group text-center space-y-6 p-6 rounded-2xl transition-all duration-300 hover:bg-white/10 hover:scale-105 cursor-pointer md:col-span-2 lg:col-span-1">
                 <div className="flex justify-center">
-                  <svg width="50" height="50" className="lg:w-[60px] lg:h-[60px]" viewBox="0 0 24 24" fill="none">
-                    <path
-                      d="M7 13c0 6 4 9 5 9s5-3 5-9c0-2-1-4-5-4s-5 2-5 4"
-                      stroke="white"
-                      strokeWidth="2"
-                      fill="none"
-                    />
-                    <path d="m13 16 2 2 2-2" stroke="white" strokeWidth="2" fill="none" />
-                    <path
-                      d="M3 13h2m16 0h2M12 3V1M6.31 7.31l-1.42-1.42M17.69 7.31l1.42-1.42"
-                      stroke="white"
-                      strokeWidth="2"
-                      fill="none"
-                    />
-                  </svg>
+                  <div className="w-20 h-20 lg:w-24 lg:h-24 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-all duration-300 group-hover:rotate-6">
+                    <svg width="50" height="50" className="lg:w-[60px] lg:h-[60px] group-hover:scale-110 transition-transform duration-300" viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M7 13c0 6 4 9 5 9s5-3 5-9c0-2-1-4-5-4s-5 2-5 4"
+                        stroke="white"
+                        strokeWidth="2"
+                        fill="none"
+                      />
+                      <path d="m13 16 2 2 2-2" stroke="white" strokeWidth="2" fill="none" />
+                      <path
+                        d="M3 13h2m16 0h2M12 3V1M6.31 7.31l-1.42-1.42M17.69 7.31l1.42-1.42"
+                        stroke="white"
+                        strokeWidth="2"
+                        fill="none"
+                      />
+                    </svg>
+                  </div>
                 </div>
-                <h3 className="text-xl lg:text-2xl font-bold text-white">Soil Health Monitoring</h3>
-                <p className="text-gray-300 text-base lg:text-lg">Accurate yield forecasts based on soil, weather, and past data</p>
+                <h3 className="text-xl lg:text-2xl font-bold text-white group-hover:text-[#b5E769] transition-colors duration-300">
+                  Soil Health Monitoring
+                </h3>
+                <p className="text-gray-300 text-base lg:text-lg leading-relaxed group-hover:text-white transition-colors duration-300">
+                  Accurate yield forecasts based on soil, weather, and past data.
+                </p>
               </div>
             </div>
           </div>
